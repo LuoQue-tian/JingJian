@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>燕云 · 镜间参考室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 4vw 32px;max-width:1760px;background:#14191a;color:#efede4;font:15px/1.7 "Microsoft YaHei UI",sans-serif}
+header,.toolbar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #39403e;padding-bottom:13px}
+header strong{letter-spacing:4px}small,#stamp,.time{color:#aab7b3;font:13px/1.5 Consolas,monospace}
+h1,h2,h3{font:600 27px/1.45 "Songti SC",SimSun,serif;margin:12px 0}
+h1{font-size:32px}h3{font-size:22px}p{margin:6px 0 14px}nav{margin:20px 0 18px}
+button{background:none;color:inherit;cursor:pointer;font:inherit;padding:7px 13px;border:1px solid #414c49;border-radius:4px;text-align:left}
+button:hover,button:focus-visible{border-color:#e2bb7f;color:#f1cf92}
+nav .on,#play{background:#e8cf9e;color:#1b211e;border-color:transparent}
+main{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(340px,1fr);gap:3vw;align-items:start}
+video{background:black;width:100%;aspect-ratio:16/9;display:block}#stage{position:sticky;top:16px}
+.toolbar{padding:12px 0 16px;border-bottom:1px solid #39403e;font-size:14px}
+#stamp{margin-left:auto}.gold,b{color:#e8c896;font-weight:500}
+#list button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;border-radius:0;border-bottom:1px solid #36413e;padding:12px}
+#list .on{background:#293632;box-shadow:inset 3px 0 #e3c087;color:#ffe6bb}
+#list .time{white-space:nowrap}
+#evidence,#summary{color:#c2ccc9}#cards{padding-top:18px}#cards p{font-size:14px}
+#err{color:#ffb399}#file{max-width:230px}details{font-size:13px;color:#acbab5;margin-top:18px}
+@media(max-width:900px){main{display:block}#stage{position:static}body{padding:15px}h1{font-size:25px}.time{font-size:12px}}
+</style>
+<header><strong>镜间　 /　审美参考</strong><small>01　燕云十六声　 ·　 3 部作品　 14 处细读　 /　 本地</small></header>
+<nav id="tabs"></nav>
+<main>
+<section id="stage">
+<video controls playsinline preload="metadata" id="movie"></video>
+<div class="toolbar"><button id="play">▶ 从此处播放</button><button id="whole">继续看原片</button><label><input type="checkbox" id="repeat"> 循环本段</label><span id="stamp"></span></div>
+<div id="err"></div>
+<h2 id="title"></h2><p id="evidence"></p>
+<small id="source"></small>
+<details><summary>浏览器未能读取原片？</summary>请用本机浏览器直接打开此 HTML，或手动选择对应 BV 号的本地 MP4。不会联网。<br><input type="file" id="file" accept="video/mp4"></details>
+</section>
+<aside>
+<div class="gold" id="topic"></div><h1 id="goal"></h1><p id="summary"></p>
+<div id="list"></div>
+<section id="cards">
+<b>可以试的剪法</b><p id="rule"></p>
+<b>何时别用</b><p id="avoid"></p>
+<b>对照试验</b><p id="check"></p>
+</section>
+</aside>
+</main>
+<script>
+const refs=(/*REFERENCES*/).refs;
+const el=id=>document.getElementById(id), v=el('movie');
+let idx=0, selected=0, bounded=true, pending=false, blob=null;
+const card=()=>refs[idx].cards[selected];
+function clock(t){
+ const min=Math.floor(t/60),sec=Math.floor(t%60);
+ return String(min).padStart(2,'0')+':'+String(sec).padStart(2,'0')+(Number.isInteger(t)?'':'.'+Math.floor(t*10+0.001)%10);
+}
+function start(){
+ el('err').textContent='';
+ v.play().catch(e=>{if(e.name!=='AbortError')el('err').textContent='请检查本地原片路径，或点播放器的播放键。'});
+}
+function seek(play){
+ bounded=true;pending=play;
+ if(v.readyState>0){pending=false;v.currentTime=card().start;if(play)start()}
+}
+v.onloadedmetadata=()=>seek(pending);
+v.onerror=()=>{el('err').textContent='本机未能打开文件。请展开下方说明，选择对应原片。'};
+function tick(){
+ if(!v.paused&&bounded&&!v.seeking&&v.currentTime>=card().end){
+  if(el('repeat').checked){v.currentTime=card().start}else{v.pause();v.currentTime=card().end-0.05}
+ }
+ requestAnimationFrame(tick);
+}
+function choose(n,play){
+ v.pause();selected=n;
+ [...el('list').children].forEach((b,i)=>b.classList.toggle('on',n===i));
+ for(const key of ['title','evidence','rule','avoid','check'])el(key).textContent=card()[key];
+ el('stamp').textContent=clock(card().start)+' – '+clock(card().end);
+ seek(play);
+}
+function openRef(i){
+ v.pause();idx=i;const ref=refs[i];
+ if(blob){URL.revokeObjectURL(blob);blob=null}
+ el('err').textContent='';el('file').value='';
+ [...el('tabs').children].forEach((b,j)=>b.classList.toggle('on',i===j));
+ el('topic').textContent='0'+(i+1)+'   /   '+ref.name;
+ el('source').textContent=ref.id+'    ·    点击右侧条目定位原片，时间为近似值';
+ for(const key of ['goal','summary'])el(key).textContent=ref[key];
+ el('list').replaceChildren();
+ ref.cards.forEach((c,n)=>{
+  const b=document.createElement('button'),t=document.createElement('span');
+  b.textContent=c.title;t.className='time';t.textContent=clock(c.start)+' – '+clock(c.end);
+  b.append(t);b.onclick=()=>choose(n,true);el('list').append(b);
+ });
+ v.src=ref.url;choose(0,false)
+}
+refs.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r.name;b.onclick=()=>openRef(i);el('tabs').append(b)});
+el('play').onclick=()=>seek(true);
+el('whole').onclick=()=>{bounded=false;start()};
+el('file').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(!f.name.includes(refs[idx].id)){el('err').textContent='请选择当前 BV 号的原片。';return}
+ if(blob)URL.revokeObjectURL(blob);
+ blob=URL.createObjectURL(f);el('err').textContent='';v.src=blob;seek(false);
+};
+openRef(0);tick();
+</script>
+</html>

@@ -1,0 +1,242 @@
+{
+  "project": "JJ_8bf1549d99",
+  "timeline": "B_Review",
+  "source_sha256": "293505da14f2aa026453e602b3a9d07ac0e072c593c47fd31f71e2a9b173ef49",
+  "fps": 30,
+  "tracks": [
+    {
+      "kind": "video",
+      "index": 1,
+      "name": "scene.mp4",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "kind": "video",
+      "index": 2,
+      "name": "actor.mov",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "kind": "video",
+      "index": 3,
+      "name": "title.mov",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "kind": "video",
+      "index": 4,
+      "name": "En.mov",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "kind": "video",
+      "index": 5,
+      "name": "Zh.mov",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "kind": "audio",
+      "index": 1,
+      "name": "voice.wav",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "kind": "audio",
+      "index": 2,
+      "name": "music.wav",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "kind": "audio",
+      "index": 3,
+      "name": "sfx.wav",
+      "items": [
+        {
+          "a": 0,
+          "b": 120,
+          "source": 0,
+          "enabled": true
+        },
+        {
+          "a": 120,
+          "b": 240,
+          "source": 120,
+          "enabled": true
+        },
+        {
+          "a": 240,
+          "b": 360,
+          "source": 240,
+          "enabled": true
+        }
+      ],
+      "enabled": true
+    }
+  ],
+  "shots": [
+    {
+      "index": 1,
+      "a": 0,
+      "b": 120,
+      "motion": "still",
+      "zoom": 100
+    },
+    {
+      "index": 2,
+      "a": 120,
+      "b": 240,
+      "motion": "push",
+      "zoom": 106
+    },
+    {
+      "index": 3,
+      "a": 240,
+      "b": 360,
+      "motion": "still",
+      "zoom": 100
+    }
+  ],
+  "frames": 360,
+  "video": 5,
+  "audio": 3
+}

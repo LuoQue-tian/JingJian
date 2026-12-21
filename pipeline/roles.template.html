@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file:; object-src 'none'; base-uri 'none'">
+<title>镜间 · 镜头盲评</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1117;color:#e2e9ed;font:14px/1.65 "Microsoft YaHei UI",sans-serif;--mint:#9be7ce;--gold:#f2c78b;--edge:#303944;color-scheme:dark}
+header,nav,.row,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 3%;border-bottom:1px solid var(--edge);background:#131a22;gap:20px}
+h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:.1em}h2{font-size:16px}h3{font-size:14px}b,a{color:var(--mint)}a{text-decoration:none}
+main{max-width:1530px;padding:20px 3%;margin:auto;display:grid;grid-template-columns:minmax(190px,.77fr) minmax(420px,2.2fr) minmax(285px,1.05fr);gap:16px;align-items:start}
+article{border:1px solid var(--edge);background:#151c24;padding:16px;border-radius:12px;margin-bottom:14px;min-width:0}
+section,aside{min-width:0}.push{margin-left:auto}small,.sub,label{color:#a5b6c6;font-size:12px}
+button,select,textarea,input{min-width:0;max-width:100%;font:inherit;color:inherit;background:#202a35;border:1px solid #354453;border-radius:6px;padding:8px 10px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}
+button.on,.primary{color:#10221f;background:var(--mint);font-weight:600}button.active{background:#223d3b;border-color:#579988;color:var(--mint)}
+#trials button{display:block;width:100%;margin-top:8px;text-align:left;line-height:1.35;font-size:13px}
+#trials small{display:block;font:12px/1.6 Consolas,monospace}.tag{color:var(--gold);font:13px Consolas,monospace;letter-spacing:.08em}
+h2+small{display:block;margin-top:5px}hr{border:0;border-top:1px solid var(--edge);margin:14px 0}
+#screens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;text-align:center}
+canvas{margin:4px auto;width:100%;max-width:33vh;display:block;background:#0a1420;border-radius:5px;aspect-ratio:9/16}
+#video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#question{font-size:15px;margin-top:10px;color:#f0e1c5}
+input[type=range]{width:100%;padding:0;accent-color:var(--mint);margin:10px 0}button:focus-visible,textarea:focus-visible{outline:2px solid var(--mint)}
+.buttons>*{flex:1}.buttons{gap:6px;flex-wrap:nowrap}textarea,select{width:100%;margin-top:6px}textarea{resize:vertical;font-size:14px}
+p{overflow-wrap:anywhere}#state,#notice,#why{font-size:13px;color:var(--gold);margin-top:9px;white-space:pre-line}
+#rec,#impact,#reveal,#block{font-size:13px;white-space:pre-line;overflow-wrap:anywhere}#impact,#reveal{color:var(--mint);margin-top:10px}
+#rec,#block{margin-top:10px;color:#c7d2dc}#rec{border-left:2px solid #d3ac75;padding-left:9px}
+#count{font:15px Consolas,monospace;color:var(--mint)}.wide{width:100%}
+@media(max-width:1100px){main{grid-template-columns:1.5fr 1fr}main>aside:first-child{grid-column:1/-1}#trials{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}main>aside:first-child article:last-child{display:none}}
+@media(max-width:760px){main{display:block}#trials{grid-template-columns:repeat(2,1fr)}header{gap:8px}article{padding:12px}}
+</style></head><body>
+<header><h1><b>◩</b> 镜间</h1><span>镜头盲评</span><small>F3　/　内部审片</small><small class="push">仅本机 · 默认静音</small><a href="../run-work/verification/release/Review.html">完整样片 ↗</a></header>
+<main>
+<aside><article><div class="row"><h2>对照组</h2><span id="count" class="push"></span></div><div id="trials"></div>
+<hr><button id="export" class="wide" disabled>导出待核实评价</button>
+<p class="sub" style="margin-top:10px">每组独立随机排列。答完八组才可查看参数。导出记录需要单独确认来源。</p></article>
+<article><h2>证据与权限</h2><div id="block"></div><hr><a href="verification/roles.json">角色记录 ↗</a><br><a href="verification/assessment.json">技能评审 ↗</a></article></aside>
+<section>
+<article><div class="row"><span class="tag" id="topic"></span><small class="push" id="shot"></small></div><p id="question"></p>
+<video id="video" playsinline muted preload="auto"></video>
+<div id="screens"><div><b>A</b><canvas width="540" height="960" id="a"></canvas></div><div><b>B</b><canvas width="540" height="960" id="b"></canvas></div></div>
+<div class="row"><button id="play" class="primary">播放</button><button id="sound">开启声音</button><small class="push" id="clock"></small></div>
+<input type="range" id="time" min="0" value="0" aria-label="对照片帧位置">
+<div class="row"><button id="back">−1 帧</button><button id="next">+1 帧</button><small id="watched" class="push"></small></div>
+</article>
+</section>
+<aside><article><h2>观看反馈</h2><small>播放完整段落，暂停到决定偏好的那一帧。</small>
+<div class="buttons" style="margin:12px 0"><button id="A">选 A</button><button id="tie">无差异</button><button id="B">选 B</button></div>
+<label>理由<textarea id="reason" rows="3" maxlength="500" placeholder="哪一处影响了阅读或视线？"></textarea></label>
+<button id="save" class="wide primary" disabled>记录当前帧与判断</button><p id="notice" role="status"></p>
+<div id="reveal"></div></article>
+<article><div class="row"><h2>镜头返工定位</h2><small class="push">仅建议</small></div><p id="rec"></p>
+<label>疑似故障<select id="fault"><option value="motion">画面动效</option><option value="caption">单句字幕</option><option value="voice">英文配音</option><option value="fx">入镜音效</option><option value="board">镜头构图</option></select></label>
+<p id="impact"></p><p class="sub" style="margin-top:9px">此处不启动制作。审美分歧保留两版，不直接返工或修改默认技能。</p>
+</article></aside></main>
+<script>
+const data=__DATA__,pairs=data.pairs,originType='browser-unverified',storage='F3-'+data.version+'-'+originType;
+const $=id=>document.getElementById(id),set=(id,s)=>$(id).textContent=s,v=$('video');
+let session=null;
+try{session=JSON.parse(localStorage.getItem(storage))}catch{}
+if(!session||session.version!==data.version)session={version:data.version,id:crypto.randomUUID(),orders:pairs.map(()=>crypto.getRandomValues(new Uint8Array(1))[0]&1),answers:{},watched:{}};
+let index=0,p,choice='',frame=0,continuous=false;
+function persist(){try{localStorage.setItem(storage,JSON.stringify(session))}catch{set('notice','本页存储不可用，请勿关闭页面。')}}
+const completed=()=>pairs.every(q=>session.answers[q.id]?.pair===q.hash);
+function buttons(){
+ const final=completed();
+ set('count',Object.keys(session.answers).length+' / '+pairs.length);
+ $('export').disabled=!final;
+ $('trials').replaceChildren(...pairs.map((q,i)=>{
+  const el=document.createElement('button'),sm=document.createElement('small');
+  sm.textContent=String(i+1).padStart(2,'0')+'  '+q.topic;
+  el.append(sm,(session.answers[q.id]?'✓　':'')+data.axes[q.axis]);
+  el.className=index===i?'active':'';el.onclick=()=>load(i);return el
+ }));
+ for(const id of ['A','B','tie']){
+  $(id).disabled=final;$(id).className=choice===id?'on':'';
+ }
+ $('save').disabled=final||!session.watched[p.id]||!choice||!$('reason').value.trim();
+ $('reason').disabled=final;
+ set('watched',session.watched[p.id]?'✓ 已完整播放':'待完整播放');
+ set('reveal',final?'A　'+p.parameters[session.orders[index]]+'\nB　'+p.parameters[1-session.orders[index]]+'\n\n待复核　'+p.counterexample:'')
+}
+function locate(){
+ const f=p.start+frame;
+ const current=data.shots[p.topic].find(s=>s.start<=f&&f<s.end);
+ if(!current)return;
+ set('clock','原片 '+f+' 帧  ·  '+(f/30).toFixed(2)+' s');
+ set('shot',current.id+'　/　镜内 +'+(f-current.start));
+ set('rec',current.line+(completed()?'\n'+current.direction:''));
+ const route=current.routes[$('fault').value];
+ set('impact',route.target+'\n影响 '+route.impacted.length+' 项　·　'+route.impacted.join(' · ')+'\n'+route.recovery)
+}
+function paint(){
+ if(v.readyState<2||v.seeking)return;
+ frame=Math.min(p.frames-1,Math.floor(v.currentTime*30+.0001));
+ $('time').value=frame;
+ for(const [j,id] of ['a','b'].entries()){
+  const side=j^session.orders[index];
+  $(id).getContext('2d').drawImage(v,540*side,0,540,960,0,0,540,960);
+ }
+ locate()
+}
+function seek(i){
+ v.pause();continuous=false;
+ frame=Math.max(0,Math.min(p.frames-1,i));v.currentTime=(frame+.25)/30;locate()
+}
+function load(i){
+ v.pause();index=i;p=pairs[i];frame=0;continuous=false;
+ const ans=session.answers[p.id];choice=ans?.choice||'';$('reason').value=ans?.reason||'';
+ set('topic',p.topic+'　/　'+data.axes[p.axis]);set('question',p.question);set('notice','');
+ set('block','已核验 '+data.checks[p.topic]+' 份交付文件\n计划 '+p.plan.slice(0,10)+'\n\n未启用外部模型\n听审与软件导入待确认\n技能保留候选状态');
+ $('time').max=p.frames-1;$('time').value=0;
+ v.onloadedmetadata=()=>seek(ans?.frame??(p.axis==='transition'?44:54));
+ v.src='studies/'+p.folder+'/pair.mp4';
+ buttons();locate();persist()
+}
+function animate(){paint();if(!v.paused)requestAnimationFrame(animate)}
+v.onseeked=paint;v.onloadeddata=paint;
+v.onplay=()=>{set('play','暂停');requestAnimationFrame(animate)};
+v.onpause=()=>{set('play','播放');paint()};
+v.onended=()=>{
+ if(continuous&&v.played.length===1&&v.played.start(0)<.06&&v.played.end(0)>=v.duration-.08){
+  session.watched[p.id]=true;persist()
+ }
+ continuous=false;paint();buttons()
+};
+v.onerror=()=>set('notice','视频未载入，请从本机目录重开审片页。');
+$('play').onclick=async()=>{
+ if(!v.paused){v.pause();return}
+ if(!session.watched[p.id]&&!continuous||v.ended){v.currentTime=0;continuous=true}
+ try{await v.play()}catch(e){set('notice',e.message)}
+};
+$('sound').onclick=()=>{v.muted=!v.muted;set('sound',v.muted?'开启声音':'静音')};
+$('time').oninput=()=>seek(Number($('time').value));$('back').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+$('fault').onchange=locate;
+for(const key of ['A','B','tie'])$(key).onclick=()=>{choice=key;buttons()};
+$('reason').oninput=buttons;
+$('save').onclick=()=>{
+ if($('save').disabled)return;
+ v.pause();session.answers[p.id]={pair:p.hash,order:session.orders[index],choice,frame,reason:$('reason').value.trim(),watched:true};
+ persist();buttons();locate();const i=pairs.findIndex(q=>!session.answers[q.id]);if(i>=0)load(i);else set('notice','本轮已锁定，可导出待核实记录。')
+};
+function ballot(){return {format:'f3-blind-1',session:session.id,version:data.version,origin:originType,answers:session.answers}}
+$('export').onclick=()=>{
+ if(!completed())return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ballot(),null,2)],{type:'application/json'}));
+ a.download='F3-'+session.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+load(Math.max(0,pairs.findIndex(q=>!session.answers[q.id])))
+</script></body></html>

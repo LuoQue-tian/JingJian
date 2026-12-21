@@ -1,0 +1,561 @@
+{
+  "BV1HHZTBeEmb": {
+    "sha256": "61cdd78d775b037d5a00fe5c354ef9d830eebc66bc1c7a9b78a8a5e661b6712e",
+    "duration": 182.699,
+    "size": [
+      1812,
+      1080
+    ],
+    "frames": 5481,
+    "audioHz": 44100,
+    "audioChannels": 2,
+    "durationAudio": 182.717937,
+    "visualPeaks": [
+      2.0,
+      2.5,
+      3.4,
+      3.9,
+      4.6,
+      4.9,
+      5.6,
+      5.9,
+      6.6,
+      7.2,
+      7.7,
+      8.4,
+      9.1,
+      9.6,
+      10.8,
+      11.5,
+      12.1,
+      13.5,
+      15.0,
+      15.4,
+      16.7,
+      17.1,
+      18.3,
+      18.8,
+      19.3,
+      19.6,
+      20.1,
+      20.6,
+      21.1,
+      22.9,
+      23.6,
+      24.2,
+      25.8,
+      27.8,
+      29.8,
+      32.4,
+      33.0,
+      33.6,
+      36.0,
+      36.5,
+      37.5,
+      39.1,
+      40.9,
+      50.1,
+      55.9,
+      57.2,
+      58.6,
+      59.8,
+      63.2,
+      65.6,
+      66.5,
+      67.5,
+      69.6,
+      71.8,
+      73.5,
+      77.7,
+      81.7,
+      83.1,
+      83.5,
+      83.8,
+      84.7,
+      87.0,
+      88.0,
+      89.4,
+      89.7,
+      91.9,
+      93.7,
+      94.3,
+      95.3,
+      99.0,
+      102.6,
+      103.4,
+      105.8,
+      106.6,
+      108.1,
+      112.5,
+      113.8,
+      115.8,
+      116.7,
+      119.1,
+      119.9,
+      122.9,
+      125.4,
+      127.5,
+      130.0,
+      130.3,
+      130.6,
+      130.9,
+      131.3,
+      144.8,
+      146.9,
+      150.6,
+      154.3,
+      163.6,
+      172.7
+    ],
+    "medianDelta": 9.61,
+    "audioP10P50P90": [
+      -28.4,
+      -12.4,
+      -7.8
+    ],
+    "bands": [
+      {
+        "start": 0,
+        "meanY": 48.0,
+        "medianChange": 19.71,
+        "medianDb": -12.0
+      },
+      {
+        "start": 10,
+        "meanY": 49.6,
+        "medianChange": 16.5,
+        "medianDb": -10.5
+      },
+      {
+        "start": 20,
+        "meanY": 84.5,
+        "medianChange": 32.6,
+        "medianDb": -11.0
+      },
+      {
+        "start": 30,
+        "meanY": 60.9,
+        "medianChange": 24.83,
+        "medianDb": -12.3
+      },
+      {
+        "start": 40,
+        "meanY": 30.2,
+        "medianChange": 6.45,
+        "medianDb": -14.3
+      },
+      {
+        "start": 50,
+        "meanY": 25.2,
+        "medianChange": 8.48,
+        "medianDb": -16.9
+      },
+      {
+        "start": 60,
+        "meanY": 30.4,
+        "medianChange": 10.18,
+        "medianDb": -14.7
+      },
+      {
+        "start": 70,
+        "meanY": 31.8,
+        "medianChange": 3.29,
+        "medianDb": -8.9
+      },
+      {
+        "start": 80,
+        "meanY": 58.1,
+        "medianChange": 16.55,
+        "medianDb": -8.7
+      },
+      {
+        "start": 90,
+        "meanY": 48.4,
+        "medianChange": 14.4,
+        "medianDb": -8.4
+      },
+      {
+        "start": 100,
+        "meanY": 57.2,
+        "medianChange": 12.26,
+        "medianDb": -9.4
+      },
+      {
+        "start": 110,
+        "meanY": 47.4,
+        "medianChange": 17.27,
+        "medianDb": -8.2
+      },
+      {
+        "start": 120,
+        "meanY": 45.4,
+        "medianChange": 8.3,
+        "medianDb": -9.4
+      },
+      {
+        "start": 130,
+        "meanY": 47.5,
+        "medianChange": 5.81,
+        "medianDb": -22.7
+      },
+      {
+        "start": 140,
+        "meanY": 54.3,
+        "medianChange": 10.15,
+        "medianDb": -16.2
+      },
+      {
+        "start": 150,
+        "meanY": 60.5,
+        "medianChange": 4.21,
+        "medianDb": -26.0
+      },
+      {
+        "start": 160,
+        "meanY": 37.3,
+        "medianChange": 6.12,
+        "medianDb": -27.2
+      },
+      {
+        "start": 170,
+        "meanY": 10.6,
+        "medianChange": 0.01,
+        "medianDb": -34.8
+      },
+      {
+        "start": 180,
+        "meanY": 1.9,
+        "medianChange": 0.02,
+        "medianDb": -70.3
+      }
+    ]
+  },
+  "BV1gHps6yEuq": {
+    "sha256": "553d8de98c962b8fe8adf386caec740cd8888794f897bd51409b70b3b6916c83",
+    "duration": 182.465625,
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 5468,
+    "audioHz": 44100,
+    "audioChannels": 2,
+    "durationAudio": 182.508844,
+    "visualPeaks": [
+      4.5,
+      9.4,
+      14.1,
+      25.1,
+      31.1,
+      37.1,
+      43.0,
+      49.1,
+      55.0,
+      61.1,
+      66.0,
+      72.8,
+      79.1,
+      85.2,
+      91.1,
+      97.2,
+      103.0,
+      109.1,
+      115.2,
+      121.0,
+      127.2,
+      133.0,
+      139.2,
+      145.2,
+      151.2,
+      157.2,
+      163.2,
+      168.9
+    ],
+    "medianDelta": 3.57,
+    "audioP10P50P90": [
+      -30.3,
+      -16.8,
+      -12.0
+    ],
+    "bands": [
+      {
+        "start": 0,
+        "meanY": 52.4,
+        "medianChange": 0.77,
+        "medianDb": -31.3
+      },
+      {
+        "start": 10,
+        "meanY": 104.5,
+        "medianChange": 5.35,
+        "medianDb": -26.5
+      },
+      {
+        "start": 20,
+        "meanY": 150.2,
+        "medianChange": 2.11,
+        "medianDb": -22.0
+      },
+      {
+        "start": 30,
+        "meanY": 135.2,
+        "medianChange": 0.75,
+        "medianDb": -20.1
+      },
+      {
+        "start": 40,
+        "meanY": 68.3,
+        "medianChange": 3.7,
+        "medianDb": -18.2
+      },
+      {
+        "start": 50,
+        "meanY": 98.1,
+        "medianChange": 5.59,
+        "medianDb": -17.2
+      },
+      {
+        "start": 60,
+        "meanY": 152.9,
+        "medianChange": 3.27,
+        "medianDb": -18.2
+      },
+      {
+        "start": 70,
+        "meanY": 135.2,
+        "medianChange": 0.69,
+        "medianDb": -15.8
+      },
+      {
+        "start": 80,
+        "meanY": 127.7,
+        "medianChange": 4.67,
+        "medianDb": -14.4
+      },
+      {
+        "start": 90,
+        "meanY": 96.1,
+        "medianChange": 1.58,
+        "medianDb": -16.6
+      },
+      {
+        "start": 100,
+        "meanY": 108.6,
+        "medianChange": 2.55,
+        "medianDb": -17.4
+      },
+      {
+        "start": 110,
+        "meanY": 97.0,
+        "medianChange": 5.01,
+        "medianDb": -15.0
+      },
+      {
+        "start": 120,
+        "meanY": 115.8,
+        "medianChange": 2.02,
+        "medianDb": -13.3
+      },
+      {
+        "start": 130,
+        "meanY": 76.5,
+        "medianChange": 4.22,
+        "medianDb": -13.7
+      },
+      {
+        "start": 140,
+        "meanY": 81.9,
+        "medianChange": 1.71,
+        "medianDb": -14.9
+      },
+      {
+        "start": 150,
+        "meanY": 100.7,
+        "medianChange": 3.22,
+        "medianDb": -12.9
+      },
+      {
+        "start": 160,
+        "meanY": 128.2,
+        "medianChange": 4.89,
+        "medianDb": -14.0
+      },
+      {
+        "start": 170,
+        "meanY": 147.8,
+        "medianChange": 5.34,
+        "medianDb": -37.1
+      },
+      {
+        "start": 180,
+        "meanY": 148.5,
+        "medianChange": 5.21,
+        "medianDb": -47.1
+      }
+    ]
+  },
+  "BV1TZBMBcEFX": {
+    "sha256": "f7b1effa7bc4b4249d073aad901f2d1ff2ba6e9478cd4e9ed98b15677e4e63ca",
+    "duration": 145.666,
+    "size": [
+      1920,
+      864
+    ],
+    "frames": 4370,
+    "audioHz": 48000,
+    "audioChannels": 2,
+    "durationAudio": 145.685,
+    "visualPeaks": [
+      9.1,
+      18.3,
+      22.2,
+      36.7,
+      39.4,
+      45.8,
+      47.6,
+      48.1,
+      48.9,
+      49.9,
+      51.3,
+      52.3,
+      54.2,
+      55.1,
+      56.1,
+      56.7,
+      58.8,
+      60.7,
+      62.7,
+      64.6,
+      66.5,
+      67.4,
+      68.9,
+      69.5,
+      70.5,
+      72.2,
+      72.7,
+      73.6,
+      75.6,
+      75.9,
+      76.5,
+      77.1,
+      77.8,
+      78.1,
+      78.6,
+      79.7,
+      80.3,
+      81.9,
+      82.6,
+      82.9,
+      83.3,
+      84.0,
+      84.5,
+      85.3,
+      87.2,
+      88.2,
+      90.7,
+      96.0,
+      122.2,
+      126.9,
+      130.9,
+      135.0
+    ],
+    "medianDelta": 3.42,
+    "audioP10P50P90": [
+      -38.6,
+      -20.7,
+      -12.2
+    ],
+    "bands": [
+      {
+        "start": 0,
+        "meanY": 27.5,
+        "medianChange": 0.33,
+        "medianDb": -32.5
+      },
+      {
+        "start": 10,
+        "meanY": 27.8,
+        "medianChange": 3.15,
+        "medianDb": -40.2
+      },
+      {
+        "start": 20,
+        "meanY": 27.7,
+        "medianChange": 4.28,
+        "medianDb": -37.1
+      },
+      {
+        "start": 30,
+        "meanY": 58.7,
+        "medianChange": 3.36,
+        "medianDb": -26.2
+      },
+      {
+        "start": 40,
+        "meanY": 45.2,
+        "medianChange": 6.21,
+        "medianDb": -21.8
+      },
+      {
+        "start": 50,
+        "meanY": 44.5,
+        "medianChange": 16.16,
+        "medianDb": -16.2
+      },
+      {
+        "start": 60,
+        "meanY": 59.9,
+        "medianChange": 10.98,
+        "medianDb": -18.1
+      },
+      {
+        "start": 70,
+        "meanY": 62.4,
+        "medianChange": 23.77,
+        "medianDb": -15.7
+      },
+      {
+        "start": 80,
+        "meanY": 43.0,
+        "medianChange": 4.46,
+        "medianDb": -15.4
+      },
+      {
+        "start": 90,
+        "meanY": 39.1,
+        "medianChange": 4.67,
+        "medianDb": -22.7
+      },
+      {
+        "start": 100,
+        "meanY": 17.0,
+        "medianChange": 3.68,
+        "medianDb": -18.7
+      },
+      {
+        "start": 110,
+        "meanY": 30.5,
+        "medianChange": 1.23,
+        "medianDb": -14.4
+      },
+      {
+        "start": 120,
+        "meanY": 60.8,
+        "medianChange": 1.48,
+        "medianDb": -14.1
+      },
+      {
+        "start": 130,
+        "meanY": 58.9,
+        "medianChange": 1.88,
+        "medianDb": -26.5
+      },
+      {
+        "start": 140,
+        "meanY": 9.2,
+        "medianChange": 0.32,
+        "medianDb": -28.9
+      }
+    ]
+  }
+}

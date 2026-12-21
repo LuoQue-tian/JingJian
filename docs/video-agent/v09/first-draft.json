@@ -1,0 +1,53 @@
+{
+  "brief": "用一枚硬币贯穿四镜，克制交代毕业那年错过送她末班车，末句以投币行为回扣开头的空长椅。",
+  "model": "deepseek-v4-pro",
+  "music": "夜曲",
+  "ratio": "横屏",
+  "reference": {
+    "examples": 4,
+    "group": "遗憾",
+    "peaksPer10s": 2.6,
+    "reference": "BV1yz4y1W7Ty",
+    "rule": "第一镜给物件，留出一次没说完的话，用行动或物件变化收尾。",
+    "style": {
+      "accent": "#B4442C",
+      "bg": "#F4EFE6",
+      "bpm": 80,
+      "id": "EDITORIAL",
+      "ink": "#1C1A17",
+      "motion": "outCubic",
+      "use": "人物小传，纸张肌理与栏线保留阅读空间"
+    }
+  },
+  "shots": [
+    {
+      "line": "硬币在长椅上，她没来得及拿。",
+      "scene": "站台",
+      "seconds": 4,
+      "word": "长椅上的硬币"
+    },
+    {
+      "line": "列车开走那么快，窗里没有她。",
+      "scene": "车窗",
+      "seconds": 4,
+      "word": "掠过的车窗"
+    },
+    {
+      "line": "看它过河，才想起她早走了。",
+      "scene": "列车",
+      "seconds": 4,
+      "word": "过河的列车"
+    },
+    {
+      "line": "还是把硬币投进售票机，坐到天亮。",
+      "scene": "空站",
+      "seconds": 6,
+      "word": "投币进站"
+    }
+  ],
+  "sources": [],
+  "term": "",
+  "title": "末班空座",
+  "topic": "做一条18秒短片，毕业那年我没赶上送她的末班车。克制，别说遗憾。",
+  "voice": "Melo · 自然"
+}

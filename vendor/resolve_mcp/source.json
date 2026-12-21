@@ -1,0 +1,18 @@
+{
+  "repo": "saadk408/davinci-resolve-lua-mcp",
+  "tag": "v0.2.0",
+  "files": {
+    "resolve_mcp_bridge.lua": {
+      "path": "bridge/resolve_mcp_bridge.lua",
+      "sha": "46e0aee447b3b305cc9de71ea4637c2ea7298487"
+    },
+    "lua.ts": {
+      "path": "src/lua.ts",
+      "sha": "cd52bb4f0b2cdfe354c1fdf9f8a1d2fee0f8a6e2"
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha": "d7ca229354fb737e843252b8e09512da167d33a0"
+    }
+  }
+}

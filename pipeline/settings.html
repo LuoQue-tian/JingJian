@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="x-dns-prefetch-control" content="off"><title>环境检查 · 镜间</title>
+<style>
+*{box-sizing:border-box}body{background:#10141b;margin:0;font:15px/1.65 "Microsoft YaHei",sans-serif;color:#edf3f5}
+main{max-width:1100px;margin:auto;padding:26px 4%}header,.row,.bar,nav,.act{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid #2d3542;color:#afbdcf}header b{font-size:21px;color:#96dfc8}
+header span{margin-left:auto}h1{font-size:30px;line-height:1.4;margin:0 0 7px}p{margin:0}small,.note{color:#a9b7c8;font-size:14px}
+.bar{justify-content:space-between;margin:28px 0 20px}button{color:#d4dfec;background:#1d2532;padding:9px 17px;border:1px solid #384455;border-radius:8px;font:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:progress}button:hover,a:hover{color:white;border-color:#99dcc9}
+#run{background:#a3e3cb;color:#092c27;font-weight:bold;padding:10px 22px}
+#panel{padding:20px 24px;border-radius:14px;background:linear-gradient(100deg,#183331,#17242f);border:1px solid #2d504f}
+#panel.attention{background:#382b22;border-color:#70523b}
+#summary{font-size:20px}#count{margin-left:auto;font:22px Consolas;color:#a2e4cf}#panel p{color:#c1d1d6;margin-top:5px}
+nav{margin:22px 0 14px}nav button{padding:5px 14px;font-size:14px}button[aria-pressed=true]{background:#294340;color:#b7f7e5;border-color:#42796c}
+#time{margin-left:auto}#rows{display:grid;gap:11px}article{padding:16px 20px;background:#171e28;border:1px solid #2c3543;border-radius:11px;display:grid;grid-template-columns:32px 1fr 1.25fr auto;gap:14px;align-items:start}
+h2{margin:0;font-size:17px}i{display:grid;place-items:center;width:29px;height:29px;background:#1d3a35;color:#90e1bf;border-radius:50%;font:600 16px/1 Arial}
+.warn{color:#ffcf91}.warn i{background:#483528;color:#ffd293}.status{color:#a8e1cc;font-size:14px}.warn .status{color:#ffcf91}
+details,summary{color:#adc1d2;font-size:13px;cursor:pointer;overflow-wrap:anywhere}
+details[open]{margin:6px 0}a{color:#a9d5f7;text-decoration:none;font-size:14px;border-bottom:1px solid #52647b}
+.act{justify-content:end;min-width:102px}footer{margin:24px 0;color:#98aabe;font-size:13px}#notice{color:#fdd094;overflow-wrap:anywhere}
+@media(max-width:760px){article{grid-template-columns:32px 1fr}article>div{grid-column:2}.act{justify-content:start}#time{width:100%}header span{display:none}main{padding:16px}#panel{padding:16px}}
+</style></head>
+<body><main>
+<header><b>◩　镜间</b> /　设置　 /　运行环境<span>本机检查　·　Windows</span></header>
+<div class="bar"><div><h1>环境检查</h1><p class="note">检查当前制作流程所需的程序、组件和模型文件。</p></div><button id="run">检查环境</button></div>
+<section id="panel" role="status"><div class="row"><strong id="summary">等待检查</strong><span id="count"></span></div><p id="message">不会自动安装软件或启动达芬奇。</p></section>
+<nav><button id="all" aria-pressed="true">全部组件</button><button id="issues" aria-pressed="false">仅看待处理</button><small id="time"></small></nav>
+<p id="notice" role="alert"></p><div id="rows"></div>
+<footer>检测仅在本机运行。官网链接由你点击后打开。安装或修改系统路径后，请重启工作台复查。<br>环境检查不包含语音试听、达芬奇工程导入或素材授权审核。</footer>
+</main>
+<script nonce="__TOKEN__">
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+let data=null,issues=false;
+function add(parent,tag,value,cls=''){const node=document.createElement(tag);node.textContent=value;node.className=cls;parent.append(node);return node}
+async function api(path,body){
+ const res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-P2-Token':'__TOKEN__'},body:JSON.stringify(body)});
+ const info=await res.json();if(!res.ok)throw Error(info.error||'本机服务会话已变化，请刷新页面');return info
+}
+async function setup(b){
+ if(!confirm('打开本机 FFmpeg 安装助手？\n助手将显示 WinGet 命令。只有在独立窗口输入 INSTALL 后才会联网安装第三方 Gyan.FFmpeg。'))return;
+ b.disabled=true;
+ try{put('notice',(await api('setup-ffmpeg',{confirm:'Gyan.FFmpeg'})).message)}
+ catch(e){put('notice',e.message)}finally{b.disabled=false}
+}
+function show(flag){
+ issues=flag;el('all').setAttribute('aria-pressed',String(!issues));el('issues').setAttribute('aria-pressed',String(issues));
+ const root=el('rows');root.replaceChildren();if(!data)return;
+ for(const x of data.rows){
+  if(flag&&x.ok)continue;
+  let r=add(root,'article','',x.ok?'':'warn');r.dataset.id=x.id;
+  add(r,'i',x.ok?'✓':'!');const name=add(r,'div','');add(name,'h2',x.title);add(name,'small',x.group+' · '+x.use);
+  const info=add(r,'div','');add(info,'div',x.version,'status');
+  const d=add(info,'details','');add(d,'summary','检测详情');add(d,'div',x.detail);
+  if(!x.ok){d.open=true;add(info,'p',x.help)}
+  const act=add(r,'div','','act');
+  if(x.install){const b=add(act,'button','安装助手');b.onclick=()=>setup(b)}
+  if(x.link){const a=add(act,'a',x.ok?'访问官网 ↗':'官网下载 ↗');a.target='_blank';a.rel='noopener noreferrer';a.href=x.link}
+ }
+ if(!root.children.length)add(root,'p','没有待处理的项目。','note')
+}
+async function check(){
+ el('run').disabled=true;data=null;show(false);put('notice','');put('summary','正在检查本机环境…');put('count','');put('time','');
+ put('message','正在核对编码器、字幕滤镜、字体与配音运行库，请稍候。');
+ try{
+ data=await api('environment',{});
+ const n=data.rows.length,miss=n-data.passed;
+ el('panel').classList.toggle('attention',!data.ready);
+ put('summary',data.ready?'预览制作环境已就绪':'制作组件需要处理');
+ put('count',data.passed+' / '+n);
+ put('message',miss?miss+' 项待处理。达芬奇仅用于工程交接和精剪。':'所有检查项通过。达芬奇可供后续精剪使用。');
+ put('issues','仅看待处理　'+miss);put('time','上次检查　'+new Date().toLocaleTimeString('zh-CN'));show(false)
+ }catch(e){put('summary','检查未完成');put('message',e.message);el('panel').classList.add('attention')}
+ finally{el('run').disabled=false;put('run','重新检查')}
+}
+el('all').onclick=()=>show(false);el('issues').onclick=()=>show(true);el('run').onclick=check;check();
+</script></body></html>

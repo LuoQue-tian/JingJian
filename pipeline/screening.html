@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Root Stories · Translucent</title>
+<style>
+*{box-sizing:border-box}body{background:#07141e;color:#f7ecd3;margin:0;--ink:#8fb8b9;--line:#273942;--gold:#f6c483;font:14px/1.55 "Microsoft YaHei",sans-serif}main,header{max-width:1440px;margin:auto;padding:20px 4vw;display:flex;gap:20px;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--line);flex-wrap:wrap}b{font:italic bold 25px Georgia;color:var(--gold)}small,code,#notice{font:12px/1.7 Consolas,"Microsoft YaHei",monospace;color:var(--ink)}small{letter-spacing:1.4px}button,textarea{font:inherit;color:inherit;border:1px solid #28414a;border-radius:6px;padding:8px 12px;cursor:pointer;background:#0f222d}button:hover,.on{color:var(--gold);border-color:#bb8951;background:#1f2c32}button:disabled{opacity:.4}main{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr);gap:3vw}h2{font:italic 32px Georgia;margin:0 0 10px}h3{font-weight:400;font-size:16px;margin:0 0 14px}#lines{max-height:calc(100vh - 218px);overflow:auto;scrollbar-width:thin;scrollbar-color:#35535d transparent}#lines button{display:block;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px;text-align:left;width:100%}#lines .on{background:#102933;border-left:2px solid var(--gold)}em{display:block;font:italic 18px/1.4 Georgia}span{color:var(--ink);font-size:13px}video{display:block;width:100%;height:min(67vh,760px);object-fit:contain;background:#040c13;cursor:pointer;border-radius:8px}input{width:100%;accent-color:var(--gold);cursor:pointer;margin:14px 0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.center{justify-content:center}#rail{display:flex;gap:4px;margin:8px 0 18px}#rail button{padding:4px 0;min-width:0;color:#a0c8c9;background:#18313b}#rail .on{background:var(--gold);color:#041522}#where{color:var(--gold);float:right}#notice{min-height:44px}a{color:#c1d6cb;text-underline-offset:4px}aside a{margin:4px 5px;font-size:13px}textarea{width:100%;cursor:text;resize:vertical;margin:5px 0 9px}hr{border:none;border-top:1px solid var(--line);margin:20px 0}#marks{max-height:19vh;overflow:auto}#marks div{display:flex;gap:4px;padding:4px 0}#marks button:first-child{text-align:left;flex:1;overflow-wrap:anywhere}#marks button:disabled{opacity:.8}
+@media(max-width:960px){main{grid-template-columns:1fr 1.2fr}aside{grid-column:1/-1}}@media(max-width:680px){main{display:flex;flex-direction:column}section,aside{width:100%}#viewer{order:-1}video{height:56vh}#lines{max-height:41vh}}
+</style>
+<header><div><b>Root Stories</b>　<small>02　/　NOCTURNE</small></div><div class="row"><button id="long">讲解版 · 33.1 s</button><button id="short">先提问 · 23.6 s</button></div><a id="download" download>下载当前成片 ↓</a></header>
+<main><section><h2>Translucent</h2><small id="meta"></small><hr><div id="lines"></div></section>
+<section id="viewer"><h3><code id="where"></code><span id="label"></span></h3>
+<video id="film" muted playsinline preload="auto"></video><input id="seek" type="range" min="0" value="0" aria-label="逐帧定位">
+<div class="row center"><button id="prev">−1 帧</button><button id="toggle">播放</button><button id="next">+1 帧</button><button id="sound">开启声音</button><button id="full">全屏</button></div></section>
+<aside><h3>分镜定位</h3><div id="rail"></div><div id="notice" role="status"></div><hr><h3>镜头批注</h3><textarea rows="3" maxlength="500" id="note" placeholder="记录当前画面的想法，切换版本时保留镜头位置"></textarea><div class="row"><button id="save">标记当前帧</button><button id="export">导出意见 ↓</button></div><p id="msg"></p><div id="marks"></div>
+<hr><h3>字幕与声音分轨</h3><div class="row" id="assets"></div><p><span>默认静音。跨版定位只用于比对，原始批注保留来源版本。关闭页面前可导出 JSON 留档。</span></p></aside></main>
+<script>
+const cuts=__PROJECTS__,$=s=>document.getElementById(s),v=$('film'),storage='nocturne-'+cuts.map(c=>c.sha256).join('-');
+let cur=null,notes=[],active=-1,prior=-1;
+try{notes=JSON.parse(localStorage.getItem(storage)||'[]');if(!Array.isArray(notes))notes=[]}catch{}
+function btn(s,fn){const b=document.createElement('button');b.textContent=s;b.onclick=fn;return b}
+function frame(){return Math.max(0,Math.min(cur.frames-1,Math.floor(v.currentTime*cur.fps+.001)))}
+function shot(f){return cur.shots.findLast(s=>s.start<=f)}
+function sync(){
+ const f=frame(),s=shot(f),n=cur.shots.indexOf(s);
+ $('label').textContent=(n+1)+' / '+cur.shots.length+'　'+s.title;
+ $('where').textContent=(f/cur.fps).toFixed(2)+' s　#'+f;
+ $('seek').value=f;
+ if(prior!==n){prior=n;[...$('rail').children].forEach((b,i)=>b.classList.toggle('on',i===n))}
+ const j=cur.cues.findIndex(c=>c.start<=v.currentTime&&v.currentTime<c.end);
+ if(j!==active){active=j;[...$('lines').children].forEach((b,i)=>b.classList.toggle('on',i===j));if(j>=0&&innerWidth>680){const p=$('lines'),b=p.children[j];p.scrollTop=b.offsetTop-p.offsetTop-p.clientHeight*.35}}
+}
+function jump(n){v.pause();v.currentTime=(Math.max(0,Math.min(n,cur.frames-1))+.12)/cur.fps;sync()}
+function tick(){sync();if(!v.paused)requestAnimationFrame(tick)}
+function marks(){
+ $('marks').replaceChildren();$('msg').textContent=notes.length+' 条批注';$('export').disabled=!notes.length;
+ notes.forEach((m,i)=>{const s=cur.shots.find(x=>x.id===m.shot),valid=s&&m.offset<s.end-s.start;
+ const row=document.createElement('div'),b=btn((!valid?'本版无此位置':s.key!==m.visual?'需复核':'可定位')+' · '+m.shot+' +'+m.offset+'　'+m.text,()=>jump(s.start+m.offset));
+ b.disabled=!valid;row.append(b,btn('移除',()=>{notes.splice(i,1);store()}));$('marks').append(row)})
+}
+function store(){marks();try{localStorage.setItem(storage,JSON.stringify(notes))}catch{$('msg').textContent='请在关闭前导出意见'}}
+function load(i){
+ const next=cuts[i];if(next===cur)return;
+ let to=31,notice='点击字幕或片段跳转。切换版本时按镜头名称和镜内帧定位。';
+ if(cur){const f=frame(),a=shot(f),b=next.shots.find(s=>s.id===a.id);
+ if(b&&f-a.start<b.end-b.start){to=b.start+f-a.start;notice='已定位至 '+a.id+' 的第 '+(f-a.start)+' 帧。'+(a.key!==b.key?'画面或转场有变化，请复核。':'镜头内容一致。')}
+ else{to=0;notice='本版没有原镜头或相应帧，已从片头开始。'}}
+ v.pause();cur=next;active=prior=-1;
+ $('long').classList.toggle('on',i===0);$('short').classList.toggle('on',i===1);
+ $('notice').textContent=notice;$('download').href=cur.video;$('download').download='Translucent-'+cur.name+'.mp4';
+ $('meta').textContent=cur.shots.length+' 个镜头　/　'+cur.cues.length+' 句　/　'+cur.frames+' 帧';
+ $('seek').max=cur.frames-1;
+ $('rail').replaceChildren(...cur.shots.map((s,k)=>{let b=btn('0'+(k+1),()=>jump(s.start));b.title=s.id;b.style.flex=s.end-s.start;return b}));
+ $('lines').replaceChildren(...cur.cues.map(c=>{let b=btn('',()=>jump(Math.ceil(c.start*cur.fps)));for(let [el,s] of [['code',c.start.toFixed(2)+' s'],['em',c.en],['span',c.zh]]){const part=document.createElement(el);part.textContent=s;b.append(part)}return b}));
+ $('assets').replaceChildren(...cur.assets.map((path,j)=>{const a=document.createElement('a');a.href=path;a.download='';a.textContent=['英文 SRT','中文 SRT','人声','配乐','音效','总混音'][j]+' ↓';return a}));
+ v.onloadedmetadata=()=>jump(to);v.src=cur.video;marks();
+}
+$('save').onclick=()=>{v.pause();const text=$('note').value.trim();if(!text)return;const f=frame(),s=shot(f);notes.push({version:cur.version,sha256:cur.sha256,project:cur.name,shot:s.id,offset:f-s.start,frame:f,visual:s.key,text});$('note').value='';store()};
+$('export').onclick=()=>{let a=document.createElement('a');a.download='Nocturne-notes.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'shot-notes-1',notes},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('long').onclick=()=>load(0);$('short').onclick=()=>load(1);$('note').onfocus=()=>v.pause();
+$('prev').onclick=()=>jump(frame()-1);$('next').onclick=()=>jump(frame()+1);
+$('seek').oninput=()=>jump(+$('seek').value);$('toggle').onclick=v.onclick=()=>v.paused?v.play():v.pause();
+$('sound').onclick=()=>{v.muted=!v.muted;$('sound').textContent=v.muted?'开启声音':'静音'};
+$('full').onclick=()=>v.requestFullscreen();v.onplay=()=>{$('toggle').textContent='暂停';tick()};v.onpause=()=>{$('toggle').textContent='播放';sync()};v.onseeked=sync;v.onerror=()=>{$('notice').textContent='无法读取本地成片，请保留原目录结构。'};load(0)
+</script></html>

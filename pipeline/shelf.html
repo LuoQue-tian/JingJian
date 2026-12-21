@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Root Stories · 审美试验与素材库</title>
+<style>
+:root{--bg:#09141c;--fg:#f5ecd6;--mut:#98b6b7;--gold:#fac786;--panel:#10232e;--line:#2a3d45;--cool:#90d5c5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Microsoft YaHei",sans-serif}main,header{max-width:1536px;margin:auto;padding:0 3vw}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding-block:14px;border-bottom:1px solid var(--line);justify-content:space-between}b{font:bold italic 25px Georgia;color:var(--gold)}header div{display:flex;align-items:center;gap:13px}svg{color:var(--gold)}small,code,.hint{color:var(--mut);font-size:12px}small{letter-spacing:1.8px}code{font-family:Consolas,monospace}button,input,textarea,select,.link{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;padding:8px 14px;background:var(--panel);min-width:0}button,select,.link{cursor:pointer}button:hover,.link:hover,.chosen{color:var(--gold);border-color:#ba905b}button:disabled{opacity:.45;cursor:auto}button:focus-visible{outline:2px solid var(--cool)}button.primary{background:var(--gold);color:#09151c;font-weight:bold}nav button{background:none;border-color:transparent}nav button.chosen,.choices .chosen{background:#363028}h1{font-size:22px;font-weight:500;line-height:1.45;margin:8px 0 16px}h2{font-size:17px;font-weight:500;line-height:1.7;margin:0 0 14px}hr{border:none;border-top:1px solid var(--line);margin:22px 0}p{line-height:1.8}#lab{display:grid;grid-template-columns:minmax(172px,.68fr) minmax(475px,2.55fr) minmax(260px,.95fr);gap:2.4vw;padding-top:23px}#trials button{display:block;text-align:left;width:100%;padding:16px 10px;background:none;border:0;border-radius:0;border-bottom:1px solid var(--line)}#trials button.chosen{border-left:2px solid var(--gold);background:#162b34}#trials code{display:block;margin:6px 0 0;font-size:11px}#trials i{font:italic 20px Georgia;margin-right:9px;color:var(--gold)}.tag{color:var(--cool);float:right}#pair{display:flex;justify-content:center;gap:10px}figure{position:relative;margin:0;flex:1;min-width:0;max-width:min(36vh,396px)}canvas{background:#051018;display:block;width:100%;aspect-ratio:9/16;border-radius:6px;cursor:pointer}figcaption{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 3px}figcaption em{color:var(--gold);font:bold italic 22px Georgia}#seek{cursor:pointer;accent-color:var(--gold);width:100%;margin:13px 0;padding:0}#controls{justify-content:center;gap:6px}#controls button{padding:7px 11px}article{min-width:0}article .row{margin-top:12px}.choices button{flex:1;padding:10px 6px;white-space:nowrap}textarea{display:block;width:100%;margin:15px 0;resize:vertical}#response{color:var(--cool);min-height:22px}#revealText{color:var(--gold);margin-top:10px}#gallery{padding-block:26px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}#filters{margin:12px 0 22px}#filters input{flex:1}#list button{padding:0;overflow:hidden;text-align:left;display:block}.tile{height:159px;display:flex;justify-content:center;align-items:center;gap:2px;background:#0b1c26;overflow:hidden}.tile img{object-fit:contain;max-width:96%;height:88%}.tile i{display:block;flex:1;max-width:4px;background:var(--cool);border-radius:2px}.tile.audio{padding:0 12px;background:linear-gradient(125deg,#112331,#162f36)}.tile.voice i{background:var(--gold)}.info{padding:12px 14px 16px}.info strong{font-size:16px;font-weight:500;display:block;margin:3px 0 6px}.info code{color:var(--gold)}#dialog{color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(560px,94vw);padding:24px;overflow-wrap:anywhere}#dialog::backdrop{background:#030910c9}#dialog .tile{height:208px}#dialog audio{width:100%;margin-top:12px}a{color:var(--cool);text-decoration:none}#details{margin:15px 0}#details div{padding:7px 0;border-bottom:1px solid var(--line)}#details span{display:inline-block;width:85px;color:var(--mut)}.spacer{flex:1}[hidden]{display:none!important}
+@media(max-width:1080px){#lab{grid-template-columns:170px 1fr}article{grid-column:1/-1;max-width:760px;margin:auto;width:100%}#trials button{padding:12px 4px}}@media(max-width:700px){#lab{display:flex;flex-direction:column;gap:15px}header{gap:9px}header small,#foot{display:none}#trials{display:flex;overflow:auto}#trials button{flex:none;width:auto;padding:8px 11px;border-radius:6px}#trials code,#trials i{display:none}aside hr{display:none}h1{font-size:19px;margin:5px 0}#controls button{padding:6px}#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{height:110px;gap:1px}.info{padding:8px}.info code{font-size:10px}#filters input{flex-basis:100%}}
+</style>
+<header><div><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 28Q-7 4 6 7Q16 9 18 20Q20 9 30 7Q43 4 18 28ZM18 15V30M14 9L18 15L22 9M6 19Q3 32 18 26Q33 32 30 19"/></svg><b>Root Stories</b> <small>STUDIO　/　05</small></div><nav><button id="tabLab" class="chosen">审美对照</button><button id="tabLib">素材库　12</button></nav><code id="foot">LOCAL　/　内部预览</code></header>
+<main>
+<section id="lab">
+<aside><small>STUDIES　/　04</small><h1>镜头对照</h1><div id="trials"></div><hr><div class="hint" id="count"></div><p class="hint">每组只改变一项。两侧共用一条声音轨，字幕和时长保持一致。左右顺序随机分配。</p></aside>
+<div id="viewer"><div id="pair"><figure><figcaption><em>A</em><code id="clock"></code></figcaption><canvas id="left" width="720" height="1280" aria-label="对照 A"></canvas></figure><figure><figcaption><em>B</em><code id="size"></code></figcaption><canvas id="right" width="720" height="1280" aria-label="对照 B"></canvas></figure></div>
+<video id="v" muted hidden preload="auto" playsinline></video><input type="range" id="seek" min="0" value="0" aria-label="同步逐帧查看">
+<div class="row" id="controls"><button id="prev">−1 帧</button><button id="play" class="primary">同步播放</button><button id="next">+1 帧</button><button id="reset">从头看</button><button id="loop">循环</button><button id="sound">开启声音</button></div></div>
+<article><small id="trialId"></small><h1 id="topic"></h1><p id="question"></p>
+<div class="row choices"><button id="A">选 A</button><button id="B">选 B</button><button id="tie">无明显差异</button></div>
+<textarea id="reason" maxlength="600" rows="3" placeholder="记录理由，例如哪一帧开始跟不上运动"></textarea>
+<div class="row"><button id="mark">插入帧号</button><button id="submit" class="primary">保存判断</button></div><p id="response" role="status"></p>
+<div id="revealText"></div><hr><h2>本地评审记录</h2><div class="row"><button id="save">导出 JSON</button><button id="open">揭示参数</button></div>
+<p class="hint">全部判断后可揭示参数。导出会保留选择、理由、镜头和版本。记录只保存在当前浏览器，不会自动改变制作偏好。</p></article>
+</section>
+<section id="gallery" hidden><small>COLLECTION　/　01</small><h1>制作素材库</h1><div class="row" id="filters"><input type="search" id="search" placeholder="搜索名称、标签或编号" aria-label="搜索素材"><button id="all">全部</button><button id="visual">视觉</button><button id="sfx">拟音</button><button id="voice">声线</button><code id="total"></code></div><div id="list"></div><p class="hint">点击素材查看来源、版本、锚点或试听。当前条目限项目内部预览，发布前需另核授权。</p></section>
+<dialog id="dialog"><div class="row"><h2 id="name"></h2><div class="spacer"></div><button id="dismiss">关闭</button></div><div id="preview"></div><div id="details"></div><div class="row"><a id="asset" class="link" download>保存素材 ↓</a><a id="record" class="link" download>版本记录 ↓</a></div></dialog></main>
+<script>
+const data=__LIBRARY__, $=id=>document.getElementById(id), v=$('v'), L=$('left').getContext('2d'), R=$('right').getContext('2d');
+const key='root-5-'+data.version, pairs=data.pairs;
+let session, current=0, vote='', reveal=false, filter='all', storeOK=true;
+try{session=JSON.parse(localStorage.getItem(key))}catch{}
+if(!session||session.version!==data.version)session={format:1,version:data.version,review:crypto.randomUUID(),order:pairs.map(()=>crypto.getRandomValues(new Uint8Array(1))[0]%2),answers:{},revealed:false};
+reveal=session.revealed;
+function persist(){try{localStorage.setItem(key,JSON.stringify(session))}catch{storeOK=false}}
+persist();
+function el(tag,txt,cls){const b=document.createElement(tag);if(txt!==undefined)b.textContent=txt;if(cls)b.className=cls;return b}
+function frame(){return Math.min(pairs[current].frames-1,Math.max(0,Math.floor(v.currentTime*30+.001)))}
+function draw(){
+ if(v.readyState<2)return;
+ const x=session.order[current]*720;
+ L.drawImage(v,x,0,720,1280,0,0,720,1280);R.drawImage(v,720-x,0,720,1280,0,0,720,1280);
+ $('clock').textContent=(frame()/30).toFixed(2)+' s　#'+frame();$('seek').value=frame();
+}
+function jump(n){v.pause();v.currentTime=(Math.min(pairs[current].frames-1,Math.max(0,n))+.15)/30}
+function tick(){draw();if(!v.paused)requestAnimationFrame(tick)}
+function select(c){vote=c;for(let i of ['A','B','tie'])$(i).classList.toggle('chosen',c===i);$('submit').disabled=!c||reveal}
+const friendly={linear:'匀速',smooth:'五次缓入缓出',amber:'琥珀色',blue:'蓝色',0:'居中','-57':'上移 57 px'};
+function status(){
+ const n=Object.keys(session.answers).length;
+ $('count').textContent='已判断 '+n+' / '+pairs.length+' 组';$('save').disabled=!n;$('open').disabled=n!==pairs.length||reveal;
+ $('trials').replaceChildren(...pairs.map((p,i)=>{const b=el('button');b.append(el('i','0'+(i+1)),p.title,el('span',session.answers[p.id]?'✓':'','tag'),el('code',p.mode==='veil'?'TRANSLUCENT':'INSPECT'));b.classList.toggle('chosen',i===current);b.onclick=()=>load(i);return b}));
+ const vars=pairs[current].variants,x=session.order[current];$('revealText').textContent=reveal?'A · '+friendly[vars[x].value]+'　B · '+friendly[vars[1-x].value]:'';
+ for(const id of ['A','B','tie','mark','reason'])$(id).disabled=reveal;select(vote);
+}
+function load(i){
+ v.pause();current=i;const t=pairs[i],a=session.answers[t.id];
+ $('trialId').textContent='STUDY　0'+(i+1)+'　/　'+(t.mode==='veil'?'TRANSLUCENT':'INSPECT');$('topic').textContent=t.title;$('question').textContent=t.question;
+ $('reason').value=a?.reason||'';select(a?.choice||'');$('response').textContent=a?'本组判断已保存。':'';
+ $('size').textContent=t.frames+' 帧　/　30 fps';$('seek').max=t.frames-1;
+ v.onloadedmetadata=()=>jump(t.mode==='veil'?42:47);v.src=t.file;
+ status();
+}
+v.onloadeddata=v.onseeked=draw;v.onplay=()=>{$('play').textContent='暂停';tick()};v.onpause=()=>{$('play').textContent='同步播放';draw()};v.onerror=()=>{$('response').textContent='找不到对照片段，请保持素材目录结构。'};
+$('play').onclick=$('left').onclick=$('right').onclick=()=>v.paused?v.play():v.pause();
+$('seek').oninput=()=>jump(+$('seek').value);$('reset').onclick=()=>jump(0);
+$('prev').onclick=()=>jump(frame()-1);$('next').onclick=()=>jump(frame()+1);
+$('loop').onclick=()=>{v.loop=!v.loop;$('loop').classList.toggle('chosen',v.loop)};
+$('sound').onclick=()=>{v.muted=!v.muted;$('sound').textContent=v.muted?'开启声音':'静音'};
+for(const c of ['A','B','tie'])$(c).onclick=()=>{select(c);$('response').textContent='待保存'};
+$('mark').onclick=()=>{v.pause();$('reason').value+='#'+frame()+' ';$('reason').focus()};
+$('reason').onfocus=()=>v.pause();
+$('submit').onclick=()=>{if(reveal||!vote)return;v.pause();const t=pairs[current];session.answers[t.id]={choice:vote,reason:$('reason').value.trim(),frame:frame(),pair:t.hash,order:session.order[current]};persist();status();$('response').textContent=storeOK?'已保存在本机。':'浏览器存储不可用，请直接导出。'};
+$('open').onclick=()=>{if(Object.keys(session.answers).length!==pairs.length)return;session.revealed=reveal=true;persist();status();$('response').textContent='判断已锁定。可逐组查看参数。'};
+$('save').onclick=()=>{let a=el('a');a.download='Root-Stories-'+session.review.slice(0,8)+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(session,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+function tile(r){const box=el('div',undefined,'tile');if(r.preview){const img=el('img');img.alt=r.title;img.src=r.preview;box.append(img)}else{box.classList.add('audio',r.kind);for(let p of r.peaks){const bar=el('i');bar.style.height=(2+p*91)+'%';box.append(bar)}}return box}
+function inspect(r){
+ $('name').textContent=r.title;$('preview').replaceChildren(tile(r));
+ if(r.peaks){const player=el('audio');player.controls=true;player.preload='none';player.src=r.file;$('preview').append(player)}
+ const values=[['版本',r.id],['来源',r.source],['标签',r.tags.join(' · ')],['用途','内部预览']];
+ if(r.size)values.push(['尺寸',r.size.join(' × ')+' px'],['锚点',r.anchor.join(' , ')+' px']);if(r.recipe.frames&&r.size)values.push(['图集',r.recipe.frames+' 帧 · '+r.recipe.cell.join(' × ')]);
+ if(r.duration)values.push(['时长',r.duration.toFixed(2)+' s　/　48 kHz']);
+ if(r.kind==='voice')values.push(['试听内容','同段三句英语，取自既有合成录音']);
+ values.push(['SHA-256',r.sha256.slice(0,24)+'…']);$('details').replaceChildren(...values.map(([k,x])=>{const p=el('div');p.append(el('span',k),x);return p}));
+ $('asset').href=r.file;$('asset').download=r.id+r.file.slice(-4);$('record').href='records/'+r.id+'.json';$('dialog').showModal()
+}
+$('dismiss').onclick=()=>$('dialog').close();$('dialog').onclose=()=>{$('preview').querySelector('audio')?.pause();$('preview').replaceChildren()};
+function gallery(){
+ const query=$('search').value.trim().toLowerCase();
+ const items=data.items.filter(r=>(filter==='all'||(filter==='visual'?r.preview:r.kind===filter))&&[r.title,r.id,...r.tags].join(' ').toLowerCase().includes(query));
+ $('total').textContent=items.length+' 项';
+ for(let k of ['all','visual','sfx','voice'])$(k).classList.toggle('chosen',filter===k);
+ $('list').replaceChildren(...items.map(r=>{const btn=el('button'),info=el('div',undefined,'info');info.append(el('code',r.id),el('strong',r.title),el('span',r.tags.slice(0,3).join('　'),'hint'));btn.append(tile(r),info);btn.onclick=()=>inspect(r);return btn}));
+ if(!items.length)$('list').append(el('p','没有匹配的素材，请更换关键词。'));
+}
+for(const k of ['all','visual','sfx','voice'])$(k).onclick=()=>{filter=k;gallery()};
+$('search').oninput=gallery;
+function tab(lib){v.pause();$('gallery').hidden=!lib;$('lab').hidden=lib;$('tabLab').classList.toggle('chosen',!lib);$('tabLib').classList.toggle('chosen',lib);if(lib)gallery();location.hash=lib?'assets':'review'}
+$('tabLab').onclick=()=>tab(false);$('tabLib').onclick=()=>tab(true);$('tabLib').textContent='素材库　'+data.items.length;
+load(0);tab(location.hash==='#assets')
+</script></html>

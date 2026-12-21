@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "lantern",
+  "fps": [
+    30,
+    1
+  ],
+  "rate": 48000,
+  "shots": [
+    {
+      "id": "moon",
+      "frames": 156,
+      "scene": {
+        "style": "nocturne",
+        "mode": "moon",
+        "title": "The moth"
+      },
+      "dissolve": 0,
+      "events": [
+        {
+          "offset": 17280,
+          "kind": "wing"
+        }
+      ],
+      "cues": [
+        {
+          "id": "moon-1",
+          "offset": 12480,
+          "en": "Can you see the moth?",
+          "zh": "能看见那只飞蛾吗？",
+          "speed": 1.01,
+          "ipa": "kæn ju sˈiː ðə mˈɔːθ?"
+        },
+        {
+          "id": "moon-2",
+          "offset": 133440,
+          "en": "Watch the glass.",
+          "zh": "留意这块玻璃。",
+          "speed": 1.01,
+          "ipa": "wˈɑːtʃ ðə ɡlˈæs."
+        }
+      ]
+    },
+    {
+      "id": "veil",
+      "frames": 168,
+      "scene": {
+        "style": "nocturne",
+        "mode": "veil",
+        "title": "The glass",
+        "phase": 5.2
+      },
+      "dissolve": 0,
+      "events": [
+        {
+          "offset": 1920,
+          "kind": "glass"
+        },
+        {
+          "offset": 136800,
+          "kind": "glow"
+        }
+      ],
+      "cues": [
+        {
+          "id": "veil-1",
+          "offset": 7200,
+          "en": "Light still gets through.",
+          "zh": "光依然能透过来。",
+          "speed": 1.01,
+          "ipa": "lˈaɪt stˈɪl ɡɛts θɹˈuː."
+        },
+        {
+          "id": "veil-2",
+          "offset": 127680,
+          "en": "But the details disappear.",
+          "zh": "但细节看不清了。",
+          "speed": 1.01,
+          "ipa": "bʌt ðə dˈiːteɪlz dˌɪsɐpˈɪɹ."
+        }
+      ]
+    },
+    {
+      "id": "word",
+      "frames": 111,
+      "scene": {
+        "style": "nocturne",
+        "mode": "word",
+        "title": "translucent"
+      },
+      "dissolve": 14,
+      "events": [
+        {
+          "offset": 16320,
+          "kind": "chime"
+        }
+      ],
+      "cues": [
+        {
+          "id": "word-1",
+          "offset": 24960,
+          "en": "Translucent.",
+          "zh": "半透明的。",
+          "speed": 1.01,
+          "ipa": "tɹænslˈuːsənt."
+        }
+      ]
+    },
+    {
+      "id": "roots",
+      "frames": 174,
+      "scene": {
+        "style": "nocturne",
+        "mode": "roots",
+        "title": "trans · luc · ent"
+      },
+      "dissolve": 14,
+      "events": [
+        {
+          "offset": 16800,
+          "kind": "wing"
+        },
+        {
+          "offset": 142080,
+          "kind": "glow"
+        }
+      ],
+      "cues": [
+        {
+          "id": "roots-1",
+          "offset": 15360,
+          "en": "Trans means across.",
+          "zh": "trans- 表示「穿过」。",
+          "speed": 1.01,
+          "ipa": "tɹˈænz miːnz əkɹˈɔːs."
+        },
+        {
+          "id": "roots-2",
+          "offset": 140640,
+          "en": "Luc means light.",
+          "zh": "词根 luc 表示「光」。",
+          "speed": 1.01,
+          "ipa": "lˈuːs miːnz lˈaɪt."
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "frames": 204,
+      "scene": {
+        "style": "nocturne",
+        "mode": "pair",
+        "title": "Which is translucent?"
+      },
+      "dissolve": 14,
+      "events": [
+        {
+          "offset": 11040,
+          "kind": "glass"
+        },
+        {
+          "offset": 159840,
+          "kind": "wing"
+        }
+      ],
+      "cues": [
+        {
+          "id": "pair-1",
+          "offset": 12960,
+          "en": "Clear glass is transparent.",
+          "zh": "清玻璃是透明的。",
+          "speed": 1.01,
+          "ipa": "klˈɪɹ ɡlˈæs ɪz tɹænspˈɛɹənt."
+        },
+        {
+          "id": "pair-2",
+          "offset": 165120,
+          "en": "Which pane is translucent?",
+          "zh": "哪块玻璃是半透明的？",
+          "speed": 1.01,
+          "ipa": "wɪtʃ pˈeɪn ɪz tɹænslˈuːsənt?"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "frames": 180,
+      "scene": {
+        "style": "nocturne",
+        "mode": "close",
+        "title": "translucent"
+      },
+      "dissolve": 14,
+      "events": [
+        {
+          "offset": 5760,
+          "kind": "chime"
+        },
+        {
+          "offset": 145920,
+          "kind": "glow"
+        }
+      ],
+      "cues": [
+        {
+          "id": "close-1",
+          "offset": 8640,
+          "en": "The frosted one.",
+          "zh": "磨砂的那块。",
+          "speed": 1.01,
+          "ipa": "ðə fɹˈɔːstɪd wˈʌn."
+        },
+        {
+          "id": "close-2",
+          "offset": 112800,
+          "en": "Light passes through, but the image blurs.",
+          "zh": "光能透过，影像却模糊了。",
+          "speed": 1.01,
+          "ipa": "lˈaɪt pˈæsɪz θɹˈuː, bʌt ði ˈɪmɪdʒ blˈɜːɹz."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file: 'self'; img-src file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>镜间 · 离线母版检查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1319;color:#edf0f4;font:14px/1.65 "Microsoft YaHei UI",sans-serif;--green:#95e1c6;--gold:#ffce89;--edge:#303944;--grey:#a6b3c1;color-scheme:dark}
+header,.row,nav,.links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header{background:#151b23;border-bottom:1px solid var(--edge);padding:15px 3%;gap:22px}
+main{max-width:1560px;margin:0 auto;padding:20px 3%}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:.1em}h2{font-size:16px}h3{font-size:14px}
+b,a{color:var(--green)}a{text-decoration:none}a:hover{text-decoration:underline}.muted,small{color:var(--grey);font-size:12px}
+button{color:inherit;background:#202a36;font:inherit;border-radius:7px;border:1px solid #364454;padding:7px 12px;cursor:pointer}
+button.active{background:#22443e;color:var(--green);border-color:#568e80}button:hover{border-color:var(--green)}
+nav{margin-bottom:17px}.push{margin-left:auto}.gold{color:var(--gold)}.tag{font:13px Consolas,monospace;letter-spacing:.05em}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(220px,1fr) minmax(430px,2.04fr) minmax(260px,1.07fr);align-items:start}
+article{background:#171e27;padding:17px;border-radius:13px;border:1px solid var(--edge);margin-bottom:14px;min-width:0}aside,section{min-width:0}
+#title{font:italic 30px Georgia,serif}video{display:block;aspect-ratio:9/16;width:100%;max-width:32vh;margin:15px auto;background:#0a1118;border-radius:7px}
+.links{font-size:13px;margin-top:10px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.metric{background:#0e151d;padding:10px 12px;border-radius:8px}.metric b{display:block;font:22px/1.55 Consolas,monospace}
+img{display:block;width:100%;border-radius:6px;margin:10px 0}
+p{margin:8px 0;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--edge);margin:14px 0}
+.summary{border-left:2px solid var(--gold);padding-left:12px;line-height:1.8;color:#e6d8bd;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 3px;text-align:left;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}th{color:var(--grey);font-weight:400}
+td button{padding:3px 8px;font:12px Consolas,monospace}.mono{font:12px/1.7 Consolas,monospace;overflow-wrap:anywhere;color:var(--grey)}
+details{border-top:1px solid var(--edge);padding:9px 0;margin-top:10px}summary{cursor:pointer;color:var(--green)}
+ul{padding-left:19px;margin-bottom:0;color:#cad3df}li{margin-bottom:6px}
+@media(max-width:1080px){.grid{grid-template-columns:1fr 1.8fr}aside:last-child{grid-column:1/-1}}
+@media(max-width:720px){.grid{display:block}header{gap:10px}article{padding:12px}nav .push{margin-left:0}.metric{padding:7px}.metric b{font-size:18px}}
+</style></head>
+<body><header><h1><b>◩</b> 镜间</h1><span>离线母版检查</span><small>G1　/　2026-12-15</small><span class="push gold">内部预览 · 禁止外发</span></header>
+<main>
+<nav><button id="Resilient">Resilient　24 s</button><button id="Intermittent">Intermittent　22 s</button><span class="push muted">2 份交接包　/　18 项单独故障测试　/　2 次组合测试</span></nav>
+<div class="grid"><aside><article>
+<h2 id="title"></h2><small id="spec"></small><video id="video" muted controls playsinline preload="metadata"></video>
+<div class="row"><b>默认静音</b><small class="push">点击帧号定位</small></div>
+<div class="links"><a id="film">成片</a><a id="report">技术明细</a><a id="fault">故障证据</a></div>
+</article>
+<article><h2>声音与交接</h2><p id="audio"></p><small>按原片输入电平测量，未执行响度归一化。未指定平台响度目标。</small>
+<hr><p>FCPXML 关联 4 个无字镜头和 3 个音轨，文件与时间表对应。字幕单独导入。</p><span class="gold">实际导入尚未确认</span></article>
+</aside><section>
+<article><div class="row"><h2>技术检查</h2><span class="push gold" id="result"></span></div>
+<div class="numbers" id="metrics"></div><p class="summary">文件已声明 BT.709 矩阵，色彩原色和传递特性未标明。栏目页脚位于底部 5% 内，需复核目标画幅遮挡。</p>
+<hr><div class="row"><h2>字幕与口播</h2><small class="push">黄线为内部 5% 边界</small></div>
+<a id="detail"><img id="sub" alt="四个镜头的字幕和安全区"></a>
+<table><thead><tr><th>镜头</th><th>字幕区间 · 秒</th><th>镜尾余量</th><th>抽帧</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted">逐句中点检查 ASS 字形及其与成片亮字的覆盖。余量按旁白最后一个有效样本至镜尾计算，不评价朗读节奏。</p></article>
+<article><div class="row"><h2>首尾抽帧</h2><small class="push" id="marks"></small></div><a id="edgeLink"><img id="edges" alt="边界及向内 15 帧处的画面"></a><p class="muted" id="dark"></p></article>
+</section>
+<aside><article><div class="row"><h2>权利证据</h2><span class="push gold">仅限内审</span></div>
+<p id="locks"></p><p class="summary">现有素材范围为 internal-preview。包内记录无法证明对外使用权。</p>
+<details><summary>展开版本与镜头来源</summary><div id="assets"></div></details>
+<h3>仍缺少的凭据</h3><ul id="missing"></ul></article>
+<article><h2>人工待确认</h2><ul><li>英文发音、语义、重音与混音听感</li><li>构图、配色、运动与衔接盲评</li><li>页脚遮挡、输出色彩与实际观感</li><li>独立环境中的达芬奇导入与重连</li><li>对外用途和权利凭据</li></ul>
+<hr><p class="gold">尚无平台授权</p><p class="muted">本页只读，不连接平台，不生成发布凭证。</p>
+<div class="links"><a href="../role-work/Review.html">进入盲评</a><a href="verification/regression.txt">回归测试</a></div></article>
+<article><h2>交接包 SHA-256</h2><p class="mono" id="hash"></p><a href="verification/final.json">完整验收记录 ↗</a></article></aside>
+</div></main>
+<script>
+const data=__REPORTS__,el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v;
+function item(tag,value,cls){const x=document.createElement(tag);x.textContent=value;x.className=cls||'';return x}
+function show(topic){
+ for(const k of Object.keys(data))el(k).classList.toggle('active',k===topic);
+ const doc=data[topic],d=Object.fromEntries(doc.items.map(x=>[x.id,x.detail])),a=d['master-level'],s=d.streams;
+ const film='../run-work/verification/release/final/'+topic+'/'+topic+'.mp4',v=el('video');
+ v.pause();v.muted=true;v.poster='../run-work/verification/release/'+topic.toLowerCase()+'.jpg';v.src=film;
+ el('film').href=film;el('report').href=topic+'/report.json';el('fault').href='verification/'+topic+'-faults.json';
+ set('title',topic);set('spec',s.width+' × '+s.height+'　/　30 fps　/　'+s.frames+' 帧');
+ set('result',doc.items.filter(x=>x.status==='pass').length+' 项通过　·　'+doc.warnings.length+' 项提醒');
+ el('metrics').replaceChildren(...[['综合响度 · LUFS',a.LUFS.toFixed(2)],['真峰值 · dBTP',a.dBTP.toFixed(2)],['响度范围 · LU',a.LRA.toFixed(1)]].map(([k,val])=>{
+  const box=item('div','','metric');box.append(item('small',k),item('b',val));return box
+ }));
+ set('audio','AAC 立体声 · 48 kHz。与混音信号相关系数 '+a.correlation+'。三轨重组最大误差 '+d.sum.maxErrorPCM16+' 个 PCM16 单位。');
+ el('sub').src=el('detail').href=topic+'/captions.jpg';el('edges').src=el('edgeLink').href=topic+'/edges.jpg';
+ set('marks',d.edges.edges.map(x=>x.frame).join('　/　'));set('dark','全片解码 '+d.edges.decodedFrames+' 帧，最长连续暗帧 '+d.edges.darkRun.count+' 帧。首尾暗场需结合淡入淡出判断。');
+ el('rows').replaceChildren(...d['srt/en'].map((x,i)=>{
+  const tr=document.createElement('tr'),f=d['safe-area'][i].frame;
+  tr.append(item('td',x.shot),item('td',(x.startMs/1000).toFixed(3)+' – '+(x.endMs/1000).toFixed(3)),item('td',(d['voice-windows'][i].tailRoomMs/1000).toFixed(2)+' s'));
+  const cell=item('td',''),b=item('button',f);b.onclick=()=>{v.pause();v.currentTime=(f+.3)/30};cell.append(b);tr.append(cell);return tr
+ }));
+ set('locks','已核对 '+d.provenance.assets.length+' 项素材与依赖，包含声线参考。');
+ el('assets').replaceChildren(...d.provenance.assets.map(x=>item('p',x.id+'　'+x.recordHash.slice(0,10)+'　'+x.shots.join(' · '),'mono')));
+ el('missing').replaceChildren(...d.provenance.missing.map(x=>item('li',x)));set('hash',doc.zipSHA256)
+}
+for(const k of Object.keys(data))el(k).onclick=()=>show(k);show('Resilient')
+</script></body></html>

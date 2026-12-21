@@ -1,0 +1,102 @@
+[
+  {
+    "topic": "Resilient",
+    "audience": "备考 CET-6 的英语学习者",
+    "language": "en",
+    "duration": 24,
+    "aspect": "9:16",
+    "voice": "voice.kokoro@1",
+    "music": "轻拨弦 · 柔和回弹",
+    "scope": "internal-preview",
+    "target": "local-review",
+    "budgetFen": 0,
+    "shots": [
+      {
+        "id": "hook",
+        "seconds": 5,
+        "en": "A storm bends the branch. What happens next?",
+        "zh": "风暴压弯了树枝，接下来呢？",
+        "direction": "侧风压低枝条，围巾沿受力方向滞后摆动。",
+        "asset": "prop.scarf@1",
+        "fx": "sfx.wing@1"
+      },
+      {
+        "id": "reveal",
+        "seconds": 6,
+        "en": "It springs back. That is what resilient means.",
+        "zh": "它弹了回来。这就是 resilient。",
+        "direction": "字母随弯曲的基线弹回，末端轻微回摆一次。",
+        "asset": "scene.night@1",
+        "fx": "sfx.glow@1"
+      },
+      {
+        "id": "roots",
+        "seconds": 7,
+        "en": "The Latin roots mean back and jump. Think of bouncing back.",
+        "zh": "拉丁词根意为“向后”和“跳”。",
+        "direction": "re 靠左定住，余下字形沿回弧归位，标注 re + salire。",
+        "asset": "part.wing@1",
+        "fx": "sfx.chime@1"
+      },
+      {
+        "id": "recall",
+        "seconds": 6,
+        "en": "She recovered after a setback. She was resilient.",
+        "zh": "经历挫折后，她重新振作。",
+        "direction": "飞蛾穿过回弹轨迹，先留一拍空白再显出答案。",
+        "asset": "character.moth@1",
+        "fx": "sfx.wing@1"
+      }
+    ]
+  },
+  {
+    "topic": "Intermittent",
+    "audience": "备考 CET-4 和 CET-6 的英语学习者",
+    "language": "en",
+    "duration": 22,
+    "aspect": "9:16",
+    "voice": "voice.kokoro@1",
+    "music": "极简脉冲 · 留出间隔",
+    "scope": "internal-preview",
+    "target": "local-review",
+    "budgetFen": 0,
+    "shots": [
+      {
+        "id": "hook",
+        "seconds": 5,
+        "en": "The signal appears, disappears, then returns.",
+        "zh": "信号出现、消失，又回来了。",
+        "direction": "夜色中光环两次亮起，中间保持一段全暗。",
+        "asset": "scene.night@1",
+        "fx": "sfx.glow@1"
+      },
+      {
+        "id": "reveal",
+        "seconds": 5,
+        "en": "It is intermittent. It starts and stops.",
+        "zh": "intermittent 表示时断时续。",
+        "direction": "单词分段浮现，间歇部分只保留细轮廓。",
+        "asset": "prop.moon@1",
+        "fx": "sfx.chime@1"
+      },
+      {
+        "id": "roots",
+        "seconds": 6,
+        "en": "Inter means between. Notice the gaps between pulses.",
+        "zh": "inter 表示在……之间，观察脉冲的间隔。",
+        "direction": "两列脉冲错开，inter 在间隔内高亮。",
+        "asset": "texture.frost@1",
+        "fx": "sfx.glass@1"
+      },
+      {
+        "id": "recall",
+        "seconds": 6,
+        "en": "Rain comes and goes all day. Intermittent rain.",
+        "zh": "雨下一阵停一阵，叫 intermittent rain。",
+        "direction": "雨线两次停顿，留出回忆时间后露出完整词形。",
+        "asset": "scene.night@1",
+        "fx": "sfx.glow@1"
+      }
+    ]
+  }
+]

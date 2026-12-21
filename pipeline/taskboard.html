@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Root Stories · 制作工作台</title>
+<style>
+:root{color-scheme:dark;--bg:#09151d;--mut:#99b6b7;--ink:#f6ebd4;--gold:#ffca82;--line:#293f47;--teal:#79d8c0;--panel:#112530}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Microsoft YaHei",sans-serif}
+header,main{max-width:1550px;margin:auto;padding:15px 3vw}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);gap:16px}header b{font:italic bold 25px Georgia;color:var(--gold)}small,.hint,code{font-size:12px;color:var(--mut)}code{font-family:Consolas,monospace}small{letter-spacing:1.3px}.spacer{flex:1}button,select,textarea,input,.link{color:var(--ink);font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 11px;min-width:0}
+button,select,.link{cursor:pointer}button:disabled{opacity:.43;cursor:default}button:hover:not(:disabled),.link:hover,.chosen{color:var(--gold);border-color:#ba8e54}button.primary{background:var(--gold);border:1px solid var(--gold);color:#0a1b24;font-weight:bold}a{color:var(--teal);text-decoration:none}h1{font:italic 28px Georgia;margin:0 0 3px}h2{font-size:16px;font-weight:500;margin:0 0 12px}hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+main{display:grid;grid-template-columns:minmax(275px,.96fr) minmax(352px,1.36fr) minmax(300px,1fr);gap:2.4vw;padding-top:23px}section,article,aside{min-width:0}#status,#message,.green{color:var(--teal)}#message{margin:10px 0;overflow-wrap:anywhere;min-height:23px}.bad{color:#ffac98!important}
+#lines{max-height:calc(100vh - 274px);min-height:320px;overflow:auto;scrollbar-width:thin;scrollbar-color:#395762 transparent}#lines button{background:transparent;text-align:left;width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:11px 9px;display:block}#lines button.chosen{background:#152c37;box-shadow:inset 2px 0 var(--gold)}#lines em{display:block;font:italic 17px/1.4 Georgia;margin:4px 0}#lines code{color:var(--gold)}
+video{width:100%;height:min(58vh,690px);display:block;object-fit:contain;background:#030c12;border-radius:8px;cursor:pointer}#rail{display:flex;gap:3px;margin:11px 0}#rail button{padding:4px 0;color:var(--mut)}#rail .chosen{color:#08151b;background:var(--gold)}#seek{width:100%;accent-color:var(--gold);padding:0;margin:13px 0 3px}.center{justify-content:center}#caption{margin-bottom:10px}
+#editor label{display:block;color:var(--mut);font-size:12px;margin:9px 0 5px}#editor textarea{width:100%;resize:vertical}#editor .row label{flex:1;min-width:80px}#editor input{display:block;width:100%;margin-top:5px;font-size:14px}summary{color:var(--mut);cursor:pointer}#review{max-height:100px;overflow:auto}#review div{border-left:2px solid #d4a362;padding:4px 10px;margin:6px 0;background:#142c36}#jobs{max-height:37vh;overflow:auto;scrollbar-width:thin}.job{border:1px solid var(--line);border-radius:9px;background:#0e2029;padding:11px;margin:8px 0}.job .row{margin:4px 0}.job button,.job .link{font-size:12px;padding:6px 9px}.job p{overflow-wrap:anywhere;margin:7px 0}progress{width:100%;height:6px;accent-color:var(--teal)}#empty{padding:15px 0}#version{font:13px Consolas;color:var(--gold)}
+@media(max-width:1020px){main{grid-template-columns:minmax(280px,1fr) minmax(355px,1.3fr)}aside{grid-column:1/-1}#jobs{max-height:none}}@media(max-width:690px){main{display:flex;flex-direction:column}article{order:-1}article,aside,section{width:100%}#lines{max-height:30vh;min-height:140px}video{height:50vh}header small{display:none}}
+</style>
+<header><b>Root Stories</b><small>STUDIO　/　E1</small><div class="spacer"></div><select id="project" aria-label="选择原片"><option value="lantern">Translucent　·　讲解版</option><option value="quiz">Translucent　·　先提问版</option></select><span id="status">正在连接</span><a href="/settings" target="_blank" rel="noopener" style="font-size:14px;color:#a5e2cb;white-space:nowrap">设置 · 环境检查 ↗</a></header>
+<main><section><h1>Translucent</h1><small id="summary"></small><hr><h2>字幕与镜头</h2><div id="lines"></div></section>
+<article><div id="caption" class="row"><span id="version"></span><div class="spacer"></div><code id="clock"></code></div>
+<video id="v" muted preload="auto" playsinline></video><input type="range" min="0" id="seek" value="0" aria-label="时间线"><div id="rail"></div>
+<div class="row center"><button id="prev">−1 帧</button><button class="primary" id="play">播放</button><button id="next">+1 帧</button><button id="sound">开启声音</button><button id="full">全屏</button></div><hr>
+<div class="row"><button id="active">查看当前版</button><button id="original">对照原版</button><button id="undo">回退一版</button><a class="link" id="download" download>下载成片</a></div>
+<p class="hint">切换预览会保留帧号。只有选用版本才会变更本工作台的当前版。原片、已有工程与审片记录保留。</p></article>
+<aside><h2>制作修改单　<code id="base"></code></h2>
+<div id="editor"><label id="cue" for="zh">中文字幕</label><textarea id="zh" maxlength="45" rows="2"></textarea>
+<div class="row"><label>镜头饱和度<input id="grade" type="number" min="0" max="2" step=".05"></label><label>配乐 dB<input id="music" type="number" min="-24" max="6" step=".5"></label><label>音效 dB<input id="sfx" type="number" min="-24" max="6" step=".5"></label></div></div>
+<div class="row"><button id="import">导入批注</button><input id="file" type="file" accept=".json" hidden><button id="clear">清空草稿</button><code id="draft"></code></div>
+<details><summary>批注格式与范围</summary><p class="hint">支持 D4 审片页导出的 JSON。中文=新译文，饱和度=1.1，配乐=-2 dB，音效=-1 dB。仅处理当前项目。字幕需落在句内，饱和度针对单镜，增益针对全片。自由评语请先改成明确指令。</p></details>
+<div id="review"></div><div id="message" aria-live="polite"></div><div class="row"><button id="plan">预览差异</button><button id="submit" class="primary" disabled>提交制作</button></div>
+<hr><div class="row"><h2>任务与版本</h2><div class="spacer"></div><small>LOCAL · 离线</small></div><div id="jobs"></div></aside></main>
+<script>
+const token='__TOKEN__', $=id=>document.getElementById(id),v=$('v');
+let sources,state,name='lantern',base='',selected='',draft={},plan=null,focus=0,shot=0,seq=0,done=0,loading=false;
+const src=()=>sources[name], tasks=()=>state.tasks, proj=()=>state.projects[name], tag=k=>k==='original'?'原版':k.slice(0,8), config=k=>k==='original'?{}:tasks()[k].config;
+const el=(t,text,cls)=>{let x=document.createElement(t);x.textContent=text;if(cls)x.className=cls;return x};
+function say(msg,bad=false){$('message').textContent=msg;$('message').classList.toggle('bad',bad)}
+async function api(path,data){let r=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json','X-P2-Token':token},body:JSON.stringify(data)}:{cache:'no-store'});let obj=await r.json();if(r.status===403){location.reload();throw Error('服务已重启')}if(!r.ok)throw Error(obj.error||'服务不可用');return obj}
+const action=fn=>async()=>{try{await fn()}catch(e){say(e.message,true)}};
+function btn(title,fn){let b=el('button',title);b.onclick=action(fn);return b}
+function f(){return Math.max(0,Math.min(src().frames-1,Math.floor(v.currentTime*30+.001)))}
+function frame(n){v.pause();v.currentTime=(Math.max(0,Math.min(src().frames-1,n))+.12)/30;sync()}
+function fill(){
+ const line=src().lines[focus],s=src().shots[shot],values={...config(base),...draft};
+ $('cue').textContent='第 '+(focus+1)+' 句中文　·　镜头 '+s.id;
+ $('zh').value=values['zh/'+line.id]??line.zh;$('grade').value=values['grade/'+s.id]??1;
+ $('music').value=values.music??0;$('sfx').value=values.sfx??0;
+ $('draft').textContent=Object.keys(draft).length+' 项';
+}
+function sync(){
+ if(!base||loading)return;
+ const n=f(),l=Math.max(0,src().lines.findLastIndex(c=>c.start<=n/30)),i=src().shots.findLastIndex(s=>s.start<=n);
+ $('clock').textContent='#'+n+'　'+(n/30).toFixed(2)+' s';$('seek').value=n;
+ if(focus!==l||shot!==i){focus=l;shot=i;fill();[...$('lines').children].forEach((x,j)=>x.classList.toggle('chosen',j===l));[...$('rail').children].forEach((x,j)=>x.classList.toggle('chosen',j===i));
+ const p=$('lines'),b=p.children[l];if(b&&innerWidth>690)p.scrollTop=b.offsetTop-p.offsetTop-p.clientHeight*.4}
+}
+function show(key,at){
+ const pos=at??f();v.pause();selected=key;loading=true;focus=shot=-1;
+ $('version').textContent=(key===base?'当前版　':'预览　')+tag(key);
+ $('download').href='/download/'+name+'/'+key+'/mp4';
+ $('lines').replaceChildren(...src().lines.map((c,i)=>{let b=btn('',()=>frame(Math.ceil(c.start*30)));b.append(el('code',c.start.toFixed(2)+' s'),el('em',c.en),el('span',config(key)['zh/'+c.id]??c.zh,'hint'));return b}));
+ $('rail').replaceChildren(...src().shots.map((s,i)=>{let b=btn('0'+(i+1),()=>frame(s.start));b.title=s.id;b.style.flex=s.end-s.start;return b}));
+ $('seek').max=src().frames-1;$('summary').textContent=src().shots.length+' 个镜头　/　'+src().lines.length+' 句　/　'+src().frames+' 帧';
+ v.onloadedmetadata=()=>{loading=false;frame(pos)};
+ v.src='/media/'+name+'/'+key+'/mp4';$('editor').inert=key!==base;$('plan').disabled=key!==base;$('import').disabled=key!==base;$('submit').disabled=!plan||key!==base;
+ if(key!==base)say('正在对照预览。请回到当前版再编辑。');else say('');
+}
+function invalidate(){plan=null;$('review').replaceChildren();$('submit').disabled=true;$('draft').textContent=Object.keys(draft).length+' 项'}
+function reset(){draft={};invalidate();if(focus>=0)fill();say('')}
+function change(id){
+ if(loading||selected!==base)return;v.pause();
+ const line=src().lines[focus],key=id==='zh'?'zh/'+line.id:id==='grade'?'grade/'+src().shots[shot].id:id;
+ let value=id==='zh'?$(id).value:$(id).valueAsNumber;
+ const old=config(base)[key]??(id==='zh'?line.zh:id==='grade'?1:0);
+ if(old===value)delete draft[key];else draft[key]=value;
+ invalidate();say('')
+}
+for(let id of ['zh','grade','music','sfx']){$(id).oninput=()=>change(id);$(id).onfocus=()=>v.pause()}
+function body(){return {project:name,base,source:proj().source,edits:Object.entries(draft).map(([key,value])=>({key,value}))}}
+function label(k){return k==='music'?'配乐 dB':k==='sfx'?'音效 dB':k.startsWith('zh/')?'中文 '+k.slice(3):'饱和度 '+k.slice(6)}
+async function preview(){
+ const request=body(),result=await api('plan',request);
+ if(JSON.stringify(body())!==JSON.stringify(request))return;
+ plan=result;$('review').replaceChildren(...Object.entries(plan.changes).map(([k,[a,b]])=>el('div',label(k)+'　'+a+' → '+b)));
+ say('本机执行 · 不新增配音或模型调用');$('submit').disabled=false
+}
+$('plan').onclick=action(preview);
+$('submit').onclick=action(async()=>{if(!plan)return;$('submit').disabled=true;const r=await api('submit',{...body(),plan:plan.id});reset();say('任务 '+tag(r.id)+' 已提交');await refresh()});
+$('clear').onclick=reset;$('import').onclick=()=>$('file').click();
+$('file').onchange=action(async()=>{const file=$('file').files[0];$('file').value='';if(!file)return;if(file.size>125000)throw Error('文件过大');
+ const target=name;const r=await api('notes',{project:target,doc:JSON.parse(await file.text())});
+ if(name!==target)return;
+ if(r.manual.length)throw Error('有 '+r.manual.length+' 条需要人工判断，本次未导入。第 '+r.manual[0].frame+' 帧 · '+r.manual[0].text);
+ const temp={...draft};for(const e of r.edits){if(e.key in temp&&temp[e.key]!==e.value)throw Error('同一位置有冲突，请先清理草稿');temp[e.key]=e.value}
+ draft=temp;invalidate();fill();await preview();say('已导入 '+r.edits.length+' 项，跳过其他项目 '+r.skipped+' 项。')});
+async function operation(op,id){await api(op,{project:name,base,id});await refresh()}
+$('undo').onclick=action(()=>operation('undo'));$('active').onclick=()=>show(base);$('original').onclick=()=>show('original');
+let signature='';
+function jobs(){
+ const records=Object.values(tasks()).filter(j=>j.project===name).sort((a,b)=>b.created-a.created);
+ const sig=JSON.stringify([records,base,proj().history,name]);if(sig===signature)return;signature=sig;
+ $('undo').disabled=!proj().history.length;
+ $('jobs').replaceChildren(...records.map(j=>{
+ const box=el('div','','job'),line=el('div','','row'),bar=el('progress','');
+ line.append(el('code',tag(j.id)),el('span',j.step,j.status==='failed'?'bad':'green'),el('span',j.percent+'%','hint'));
+ bar.max=100;bar.value=j.percent;
+ box.append(line,bar,el('p',Object.entries(j.changes).map(([k,[a,b]])=>label(k)+' → '+b).join('　'),'hint'));
+ if(j.error)box.append(el('p',j.error,'bad'));
+ const buttons=el('div','','row');
+ if(j.status==='ready'){buttons.append(btn('预览',()=>show(j.id)));if(j.id!==base)buttons.append(btn('选用',()=>operation('switch',j.id)));else buttons.append(el('span','当前版','green'));
+ for(let kind of ['zh','en']){let a=el('a',kind==='zh'?'中文 SRT':'英文 SRT','link');a.href='/download/'+name+'/'+j.id+'/'+kind;a.download='';buttons.append(a)}
+ }else if(['failed','cancelled'].includes(j.status))buttons.append(btn('重试',()=>operation('retry',j.id)));
+ else if(!j.cancel)buttons.append(btn('取消',()=>operation('cancel',j.id)));
+ box.append(buttons);return box}));
+ if(!records.length)$('jobs').append(el('p','尚无任务。选一句字幕或一个镜头，编辑后预览差异。','hint'))
+}
+async function refresh(){
+ let n=++seq;
+ try{
+ const next=await api('state');if(n<done)return;done=n;if(next.instance!==token.slice(0,16)){location.reload();return}state=next;
+ $('status').textContent='● 本机已连接';$('status').className='green';
+ if(proj().active!==base){const initial=!base,at=initial?31:f();base=proj().active;draft={};invalidate();$('base').textContent='基于 '+tag(base);show(base,at)}
+ jobs()
+ }catch(e){$('status').textContent='连接中断 · 正在重连';$('status').className='bad'}
+}
+$('project').onchange=()=>{name=$('project').value;localStorage.setItem('p2-e1-project',name);base='';refresh()};
+$('prev').onclick=()=>frame(f()-1);$('next').onclick=()=>frame(f()+1);$('seek').oninput=()=>frame(+$('seek').value);
+$('play').onclick=v.onclick=()=>v.paused?v.play():v.pause();
+$('full').onclick=()=>v.requestFullscreen();$('sound').onclick=()=>{v.muted=!v.muted;$('sound').textContent=v.muted?'开启声音':'静音'};
+function tick(){sync();if(!v.paused)requestAnimationFrame(tick)}
+v.onplay=()=>{$('play').textContent='暂停';tick()};v.onpause=()=>{$('play').textContent='播放';sync()};v.onseeked=sync;v.onerror=()=>say('无法加载媒体，请检查版本文件。',true);
+(async()=>{sources=await api('sources');const last=localStorage.getItem('p2-e1-project');if(last in sources)name=last;$('project').value=name;await refresh();setInterval(refresh,1400)})()
+</script></html>

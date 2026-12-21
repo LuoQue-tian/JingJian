@@ -1,0 +1,47 @@
+[
+  {
+    "word": "Obscure",
+    "lines": [
+      [
+        "A cloud drifts across the moon.",
+        "云从月亮前飘过。",
+        "a passing cloud"
+      ],
+      [
+        "It obscures the moon.",
+        "它遮住了月亮。",
+        "hide from view"
+      ],
+      [
+        "Fog can obscure a distant hill.",
+        "雾可以遮住远处的山。",
+        "hard to see"
+      ]
+    ]
+  },
+  {
+    "word": "Periodic",
+    "lines": [
+      [
+        "Watch the flashes of light.",
+        "观察闪光。",
+        "watch the flashes"
+      ],
+      [
+        "Each flash comes at a regular interval.",
+        "闪光每隔相同时间出现一次。",
+        "equal intervals"
+      ],
+      [
+        "We call this pattern periodic.",
+        "我们称这种规律为周期性。",
+        "a repeating pattern"
+      ],
+      [
+        "A lighthouse sends out periodic flashes.",
+        "灯塔发出周期性的闪光。",
+        "a lighthouse"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜间 · 剪辑工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0f14;color:#e8ebef;font:14px/1.6 "Microsoft YaHei UI",sans-serif;--ink:#93e4ca;--edge:#2c323b;--gold:#ebc990;color-scheme:dark}
+header,.row,.rail,main,.dual,.inputs{display:flex;gap:12px;align-items:center}
+header{padding:16px 2.5%;border-bottom:1px solid var(--edge);gap:22px;background:#13171d}
+b,.mint,a{color:var(--ink)}h1,h2,h3{margin:0;font-weight:600;letter-spacing:.04em}h1{font-size:19px}h2{font-size:16px}h3{font-size:14px}
+small,.muted,label{color:#a1acba;font-size:12px}small,output{font-variant-numeric:tabular-nums}button,input,select{background:#20262f;border:1px solid #333d49;border-radius:7px;color:inherit;font:inherit;padding:8px 10px;max-width:100%;min-width:0}
+button,a{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--ink)}button:disabled,fieldset:disabled{opacity:.48;cursor:default}.primary,.selected{color:#0e241d;background:var(--ink);font-weight:600;border-color:transparent}
+input[type=range]{padding:0;accent-color:var(--ink);width:100%}input:not([type=range]),label select{width:100%}label select,label input{margin-top:5px;color:white;font-size:14px}
+main{align-items:start;max-width:1760px;margin:auto;padding:22px 2.5%;display:grid;grid-template-columns:minmax(236px, .85fr) minmax(430px,2.3fr) minmax(290px,1.1fr);gap:18px}
+section,aside{min-width:0}article{border:1px solid var(--edge);border-radius:13px;background:#15191f;padding:17px;margin-bottom:14px}
+.row{justify-content:space-between;gap:8px}.rail{flex-wrap:wrap;gap:7px}.rail button{font-size:12px}
+.row input,.row select,.inputs label{flex:1;min-width:0}.grow{flex:1}#shots button{width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;border-radius:4px;padding:12px;margin-top:4px}
+#shots button.selected{background:#1a302e;color:var(--ink);border-color:var(--ink)}
+#shots small{display:block;margin-bottom:3px;font:12px Consolas,monospace;letter-spacing:.06em}
+#shots{margin-top:12px}.dual{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;align-items:start}.dual select{width:100%}.dual>div{min-width:0}
+video,.missing{display:block;margin:10px auto;width:100%;max-width:32vh;aspect-ratio:9/16;border-radius:7px;background:#06080b;object-fit:contain}
+.missing{display:grid;place-items:center;color:var(--gold)}[hidden]{display:none!important}
+#status,#warn,#msg{font-size:12px;color:var(--gold);overflow-wrap:anywhere}#warn:empty,#msg:empty{display:none}
+#status{margin-left:auto;color:var(--ink)}fieldset{margin:0;padding:0;border:none;min-width:0}label{display:block;margin:11px 0}
+hr{border:none;border-top:1px solid var(--edge);margin:16px 0}#thumb{width:64px;height:46px;object-fit:contain}.fit{width:100%}#lock,#diff,.job{white-space:pre-line;font-size:12px;overflow-wrap:anywhere}
+#diff{color:#d6dce3;margin:10px 0}#lock{font-family:Consolas,monospace}.job{border-top:1px solid var(--edge);padding-top:10px;margin-top:10px}.job .rail{margin-top:6px}#alert{background:#482d24;color:#ffd6b7;padding:8px 3%;position:sticky;top:0;z-index:3}#alert:empty{display:none}
+@media(max-width:1080px){main{grid-template-columns:1fr 1.7fr}section{grid-row:1;grid-column:1/-1}video,.missing{max-width:26vh}header{flex-wrap:wrap;gap:8px}}@media(max-width:620px){main{display:block}header small{display:none}article{padding:12px}.dual{gap:6px}}
+</style></head><body>
+<header><h1><b>◩</b> &nbsp;镜间</h1><small>剪辑工作台　/　02</small>
+<select id="project" aria-label="项目"><option value="lantern">讲解版 · Lantern</option><option value="quiz">提问版 · Quiz</option></select>
+<span id="status" role="status"></span><small>● 本机独立队列</small><a href="/settings" target="_blank" rel="noopener" style="font-size:14px;color:#a5e2cb;white-space:nowrap">设置 · 环境检查 ↗</a></header>
+<div id="alert" role="alert"></div>
+<main><aside><article><div class="row"><h2>项目草稿</h2><small id="total"></small></div>
+<label>切换草稿<select id="draft"></select></label>
+<div class="row"><input id="title" placeholder="输入新草稿名" maxlength="48" aria-label="草稿名"><button id="create" class="primary">新建</button></div>
+<p id="origin" class="muted"></p><div class="row"><small id="active"></small><button id="undo">回退</button></div></article>
+<article><div class="row"><h2>镜头</h2><small>30 FPS</small></div><div id="shots"></div></article></aside>
+<section><article><div class="row"><h2 id="heading"></h2><small>双画面 · 静音</small></div>
+<div class="dual"><div><select id="left" aria-label="版本 A"></select><video muted playsinline preload="auto" id="a"></video><small id="frameA"></small></div>
+<div><select id="right" aria-label="版本 B"></select><video muted playsinline preload="auto" id="b"></video><div hidden class="missing" id="missing">无对应镜头</div><small id="frameB"></small></div></div>
+<div class="row"><button id="prev" aria-label="上一帧">−1</button><input type="range" id="offset" min="0" aria-label="镜内偏移"><button id="next" aria-label="下一帧">+1</button></div>
+<div class="row"><small id="position"></small><small id="warn"></small></div>
+</article><article><div class="row"><h2>候选与导出</h2><small>仅显示本项目任务</small></div><div id="jobs"></div></article></section>
+<aside><article><div class="row"><h2>镜头调整</h2><small id="shotID"></small></div>
+<fieldset id="edit" disabled>
+<label>英文原句<select id="line"></select></label><label>中文字幕<input id="zh" maxlength="45"></label>
+<div class="inputs"><label>饱和度<input type="number" min="0" max="2" step=".05" id="grade"></label><label>配乐 dB<input type="number" min="-24" max="6" step=".5" id="music"></label><label>音效 dB<input type="number" min="-24" max="6" step=".5" id="sfx"></label></div>
+<hr><div class="row"><h3>素材库</h3><small>仅内部预览</small></div>
+<div class="row"><label class="grow">右上角图形<select id="visual"></select></label><img id="thumb" hidden alt="图形预览"></div>
+<div class="row"><label class="grow">入镜音效<select id="fx"></select></label><button id="listen">试听</button></div>
+<div id="lock" class="mint"></div>
+<hr><div class="row"><button id="plan" class="grow">查看差异</button><button id="submit" class="primary grow" disabled>生成候选</button></div>
+<div id="diff"></div></fieldset><div id="msg"></div></article>
+<article class="muted">对照区展示已生成版本。保存草稿后，先查看差异再生成候选。选用和回退只影响此处的工作版本。</article></aside></main>
+<script>
+const $=id=>document.getElementById(id), token='__TOKEN__', names={lantern:'讲解版',quiz:'提问版'};
+let data,sources,assets,project,row,shot,plan,timer,pending,dirty=false,locked=false,serial=0,audio=new Audio();
+const tasks=()=>Object.values(data.tasks).sort((a,b)=>b.created-a.created);
+const active=()=>data.projects[project].active;
+const baseCfg=()=>data.tasks[row?.base]?.config||{};
+const idLabel=id=>id==='original'?'原版':(data.tasks[id].title+' · '+id.slice(0,6));
+const current=()=>({project,draft:row.id,rev:row.rev});
+const key=()=> 'pending-'+row.id;
+const set=(id,t)=>$(id).textContent=t;
+function opts(id,items,val){
+ const el=$(id);el.replaceChildren(...items.map(([v,label])=>new Option(label,v)));
+ if(items.some(([v])=>v===val))el.value=val;
+}
+async function api(path,body){
+ const res=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-P2-Token':token},body:JSON.stringify(body)}:{});
+ const result=await res.json();if(!res.ok)throw Error(result.error||'连接已更新，请刷新');return result;
+}
+function report(e){set('alert',e.message||String(e))}
+function action(fn){return async()=>{
+ if(locked)return; locked=true;set('alert','');
+ try{await flush();await fn()}catch(e){report(e);$('project').value=project;if(row)$('draft').value=row.id}
+ finally{locked=false}
+}}
+function status(){
+ set('status',!row?'新建草稿开始编辑':dirty?'等待自动保存':'已保存 · r'+row.rev);
+ set('lock',Object.entries(row?.lock||{}).map(([k,v])=>'▣ '+k+'  '+v.slice(0,8)).join('\n'));
+}
+function clearPlan(){plan=null;$('submit').disabled=true;set('diff','')}
+function changed(){
+ clearPlan();dirty=true;status();clearTimeout(timer);
+ sessionStorage.setItem(key(),JSON.stringify(row));
+ timer=setTimeout(()=>flush().catch(report),350);
+}
+async function flush(){
+ if(pending)return pending;
+ pending=(async()=>{
+ while(dirty){
+  const snapshot=JSON.stringify(row);
+  const versions=Object.fromEntries(Object.values(row.slots).map(k=>[k,assets[k]?.version]));
+  const saved=await api('save',{...current(),edits:row.edits,slots:row.slots,versions});
+  dirty=JSON.stringify(row)!==snapshot;
+  row.rev=saved.rev;row.lock=saved.lock;data.drafts[row.id]=saved;
+  if(dirty)sessionStorage.setItem(key(),JSON.stringify(row));else sessionStorage.removeItem(key());
+  status();set('alert','');
+ }
+ })();
+ try{await pending}finally{pending=null}
+}
+function mount(p,id){
+ audio.pause();project=p;$('project').value=p;localStorage.project=p;
+ const list=Object.values(data.drafts).filter(d=>d.project===p).sort((a,b)=>b.updated-a.updated);
+ row=structuredClone(list.find(d=>d.id===(id||localStorage[p]))||list[0]||null);
+ opts('draft',list.length?list.map(d=>[d.id,d.title+' · '+d.id.slice(0,4)]):[['','尚无草稿']],row?.id);
+ set('total',list.length+' 份');$('draft').disabled=!row;$('edit').disabled=!row;
+ set('origin',row?'锁定底版 · '+idLabel(row.base):'从当前版本新建草稿，修改将自动保存。');
+ set('msg',row?'':'先在「项目草稿」中输入名称并新建。');
+ clearPlan();dirty=false;
+ if(row){
+  localStorage[p]=row.id;
+  const temp=JSON.parse(sessionStorage.getItem(key())||'null');
+  if(temp&&temp.rev===row.rev){row=temp;changed()}
+  else if(temp)set('msg','已载入较新版本。旧编辑副本保留在本标签页，未覆盖磁盘。');
+ }
+ status();drawJobs(true);choose(sources[p].shots[0]);
+}
+$('create').onclick=action(async()=>{
+ const title=$('title').value.trim();if(!title)throw Error('请填写草稿名');
+ const saved=await api('create',{project,title,base:active()});
+ data.drafts[saved.id]=saved;$('title').value='';mount(project,saved.id)
+});
+$('draft').onchange=action(async()=>{await refresh();mount(project,$('draft').value)});
+$('project').onchange=action(async()=>{await refresh();mount($('project').value)});
+function choose(s){
+ shot=s;audio.pause();set('heading',s.title);set('shotID',s.id.toUpperCase());
+ $('shots').replaceChildren(...sources[project].shots.map((x,i)=>{
+  const btn=document.createElement('button'),num=document.createElement('small');
+  num.textContent=String(i+1).padStart(2,'0')+'   /   '+x.id.toUpperCase()+'  ·  '+((x.end-x.start)/30).toFixed(1)+'s';
+  btn.append(num,x.title);btn.className=x.id===s.id?'selected':'';btn.onclick=()=>choose(x);return btn;
+ }));
+ const lines=sources[project].lines.filter(c=>Math.round(c.start*30)>=s.start&&Math.round(c.start*30)<s.end);
+ opts('line',lines.map(c=>[c.id,c.en]));
+ $('offset').max=s.end-s.start-1;$('offset').value=Math.min(34,s.end-s.start-1);
+ readFields();seek();
+}
+function getValue(k,v){return row?.edits[k]??baseCfg()[k]??v}
+function readLine(){
+ const c=sources[project].lines.find(x=>x.id===$('line').value);
+ $('zh').disabled=!c;$('zh').value=c?getValue('zh/'+c.id,c.zh):'';
+}
+function readFields(){
+ readLine();$('grade').value=getValue('grade/'+shot.id,1);
+ for(const id of ['music','sfx'])$(id).value=getValue(id,0);
+ for(const id of ['visual','fx'])$(id).value=row?.slots[id+'/'+shot.id]||'';
+ previews()
+}
+function previews(){
+ $('thumb').hidden=!$('visual').value;
+ if(!$('thumb').hidden)$('thumb').src='/asset/'+$('visual').value;
+ $('listen').disabled=!$('fx').value
+}
+$('line').onchange=readLine;
+for(const id of ['music','sfx','zh','grade'])$(id).oninput=()=>{
+ const k=id==='zh'?'zh/'+$('line').value:id==='grade'?'grade/'+shot.id:id;
+ if(id!=='zh'&&!$(id).value)return;
+ row.edits[k]=id==='zh'?$(id).value:Number($(id).value);changed()
+};
+for(const id of ['visual','fx'])$(id).onchange=()=>{
+ const k=id+'/'+shot.id;audio.pause();
+ if($(id).value)row.slots[k]=$(id).value;else delete row.slots[k];
+ previews();changed()
+};
+$('listen').onclick=()=>{audio.src='/asset/'+$('fx').value;audio.play().catch(report)};
+function seek(){
+ const n=Number($('offset').value);
+ const [other]=$('right').value.split('/');
+ const target=sources[other].shots.find(x=>x.id===shot.id);
+ const cropped=target&&target.end-target.start<=n;
+ const fa=shot.start+n,fb=target?Math.min(target.end-1,target.start+n):0;
+ set('position','镜内 +'+n+' / '+$('offset').max+' 帧');
+ set('frameA','A　·　帧 '+fa);set('frameB',target?'B　·　帧 '+fb:'B　·　缺镜');
+ set('warn',!target?'目标版本没有此镜头':cropped?'超出镜长，已停在末帧':target.key!==shot.key?'镜头画面来源不同，请复核':'同镜头 · 同偏移');
+ $('b').hidden=!target;$('missing').hidden=!!target;
+ for(const [id,side,f] of [['a','left',fa],['b','right',fb]]){
+  const v=$(id),src='/media/'+$(side).value+'/mp4';
+  if(v.getAttribute('src')!==src)v.src=src;
+  const goto=()=>{v.currentTime=(f+.35)/30};
+  v.onloadedmetadata=goto;if(v.readyState)goto();
+ }
+}
+$('prev').onclick=()=>{$('offset').stepDown();seek()};$('next').onclick=()=>{$('offset').stepUp();seek()};
+$('offset').oninput=$('left').onchange=$('right').onchange=seek;
+function drawJobs(reset=false){
+ const entries=p=>[[p+'/original',names[p]+' · 原版'],...tasks().filter(t=>t.project===p&&t.status==='ready').map(t=>[p+'/'+t.id,idLabel(t.id)])];
+ const current=entries(project),other=entries(project==='quiz'?'lantern':'quiz');
+ const left=reset?project+'/'+(row?.base||active()):$('left').value;
+ const right=reset?(current.find(([v])=>v!==left)||other[0])[0]:$('right').value;
+ opts('left',current,left);opts('right',[...current,...other.map(([v,k])=>[v,'跨版 · '+k])],right);
+ set('active','使用中 · '+idLabel(active()));$('undo').disabled=!data.projects[project].history.length;
+ const box=$('jobs');box.replaceChildren();
+ for(const t of tasks().filter(t=>t.project===project)){
+  const item=document.createElement('div'),actions=document.createElement('div');
+  item.className='job';actions.className='rail';
+  item.append(idLabel(t.id)+'  /  '+t.step+'  '+t.percent+'% '+(t.error||''),actions);box.append(item);
+  function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=action(fn);actions.append(b)}
+  if(t.status==='ready'){
+   button('对照',()=>{$('left').value=project+'/'+t.base;$('right').value=project+'/'+t.id;seek()});
+   if(t.id!==active())button('选用',()=>operate('switch',t.id));
+   for(const [k,label] of [['mp4','成片'],['en','英文 SRT'],['zh','中文 SRT']]){
+    const a=document.createElement('a');a.textContent=label;a.href='/download/'+project+'/'+t.id+'/'+k;actions.append(a)
+   }
+  }else if(['queued','running'].includes(t.status))button('取消',()=>operate('cancel',t.id));
+  else button('重试',()=>operate('retry',t.id))
+ }
+ if(!box.children.length){box.textContent='暂无候选。生成后可在这里对照、选用或下载。';box.className='muted'}else box.className='';
+}
+async function refresh(){
+ const ticket=++serial,fresh=await api('state');
+ if(ticket!==serial)return;
+ if(fresh.instance!==data.instance)throw Error('服务已重启，请刷新恢复草稿');
+ const diff=JSON.stringify([data.projects,data.tasks])!==JSON.stringify([fresh.projects,fresh.tasks]);
+ data=fresh;if(diff)drawJobs()
+}
+async function operate(op,id){await api(op,{project,id,base:active()});await refresh()}
+$('undo').onclick=action(()=>operate('undo'));
+$('plan').onclick=action(async()=>{
+ clearPlan();const req=current(),p=await api('plan',req);if(dirty||row.rev!==req.rev)return;
+ plan=p;set('diff',Object.entries(p.changes).map(([k,[a,b]])=>k+'　'+(a??'无')+' → '+(b??'无')).join('\n')+
+  '\n锁定底版 '+idLabel(p.base)+' · '+Object.keys(p.config._lock||{}).length+' 项素材及依赖');
+ $('submit').disabled=false
+});
+$('submit').onclick=action(async()=>{
+ if(!plan)return;const result=await api('submit',{...current(),plan:plan.id});await refresh();
+ set('msg','候选 '+result.id.slice(0,6)+' 已登记，可在下方查看进度。')
+});
+async function init(){
+ [data,sources,assets]=await Promise.all(['state','sources','assets'].map(k=>api(k)));
+ for(const slot of ['visual','fx'])opts(slot,[['','不添加'],...Object.entries(assets).filter(([k,r])=>r.slot===slot).map(([k,r])=>[k,r.title+' · v'+k.split('@')[1]])]);
+ mount(Object.hasOwn(names,localStorage.project)?localStorage.project:'lantern');
+ setInterval(()=>{if(!locked)refresh().catch(report)},1800)
+}
+init().catch(report)
+</script></body></html>

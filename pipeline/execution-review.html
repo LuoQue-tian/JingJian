@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>镜间 · 英语样片审片室</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1217;color:#f8ecd4;font:15px/1.6 "Microsoft YaHei UI",sans-serif}
+main{max-width:1200px;margin:auto;padding:24px 3%}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #334346;padding-bottom:16px;justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:19px}h2{font:italic 31px Georgia,serif}
+small,.note{color:#a5b7c2;font-size:13px}b,a{color:#94decb}a{text-decoration:none}a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:20px 0}
+article{background:#151d24;border:1px solid #2c3b43;border-radius:15px;padding:18px}
+video{max-width:100%;width:min(100%,34vh);aspect-ratio:9/16;display:block;margin:12px auto;background:#091724;border-radius:6px}
+.row{justify-content:space-between}.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:12px}
+nav{font-size:13px;margin-top:14px}.tag{font:13px Consolas,monospace;color:#ffca88;letter-spacing:.08em}
+p{color:#c0cdd3;font-size:13px}table{width:100%;border-collapse:collapse;text-align:left;margin:10px 0;font-size:13px}
+td,th{border-bottom:1px solid #2e3c45;padding:7px}th{font-weight:400;color:#9ab8bd}
+@media(max-width:700px){.grid{grid-template-columns:1fr}video{width:min(100%,42vh)}}
+</style></head>
+<body><main><header><h1><b>◩</b>　镜间　/　英语样片审片室</h1><small>F2　·　内部预览　/　手动播放，默认静音</small></header>
+<div class="grid">
+<article><div class="row"><h2>Resilient</h2><span class="tag">03　 /　 24 s</span></div>
+<video controls muted playsinline preload="metadata" poster="resilient.jpg" src="final/Resilient/Resilient.mp4"></video>
+<p>从风中弯曲的枝条，到沿着弧线弹回的字母。留意单词回正时的速度和最后一镜的回忆停顿。</p>
+<div class="links"><a href="final/Resilient/Resilient.mp4">成片</a><a href="final/Resilient/sheet.jpg">抽帧</a><a href="final/Resilient/English.srt">英文 SRT</a><a href="final/Resilient/Chinese.srt">中文 SRT</a><a href="final/Resilient.zip">交接包</a></div></article>
+<article><div class="row"><h2>Intermittent</h2><span class="tag">04　 /　 22 s</span></div>
+<video controls muted playsinline preload="metadata" poster="intermittent.jpg" src="final/Intermittent/Intermittent.mp4"></video>
+<p>从信号、脉冲之间的空隙，到时断时续的雨。留意词根 inter 的高亮和音画停顿是否同步。</p>
+<div class="links"><a href="final/Intermittent/Intermittent.mp4">成片</a><a href="final/Intermittent/sheet.jpg">抽帧</a><a href="final/Intermittent/English.srt">英文 SRT</a><a href="final/Intermittent/Chinese.srt">中文 SRT</a><a href="final/Intermittent.zip">交接包</a></div></article>
+</div>
+<article><div class="row"><strong>实际返工范围</strong><small>每题 31 项　·　每次只改一处</small></div>
+<table><tr><th>试验</th><th>复用</th><th>重新制作</th></tr>
+<tr><td>重复执行</td><td>31</td><td>0</td></tr>
+<tr><td>第二镜构图上移</td><td>26</td><td>构图、动效、合片、审片、交接</td></tr>
+<tr><td>改第一句中文</td><td>26</td><td>逐句字幕、字幕汇总、合片、审片、交接</td></tr>
+</table>
+<p>创意与口播仍待人工评价。交接包内有独立镜头、分轨、双语字幕、FCPXML、时间表和原计划。导入达芬奇后可能需要重连文件，字幕单独导入。</p>
+<nav><a href="accept.json">执行记录</a><a href="delivery.json">文件校验</a><a href="../regression.txt">回归结果</a></nav></article>
+</main>
+<script>const videos=document.querySelectorAll('video');for(const v of videos)v.onplay=()=>{for(const x of videos)if(x!==v)x.pause()}</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Root Stories · 双版对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09161b;color:#eee9d9;font:15px/1.6 "Microsoft YaHei",sans-serif}header,main{margin:auto;max-width:1180px;padding:18px 3vw;display:flex;align-items:center;gap:20px}header{border-bottom:1px solid #2e4247;justify-content:space-between}b{font:bold italic 26px Georgia;color:#ffcc89}a,small,code{color:#a9c5c3}main{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr)}section{min-width:0}video{display:block;min-width:0;max-width:100%;width:auto;height:71vh;object-fit:contain;aspect-ratio:9/16;background:#040b0e;margin:9px auto}input{width:100%;accent-color:#ffcb83}button{font:inherit;color:inherit;background:#182b30;border:1px solid #30484b;border-radius:6px;cursor:pointer;padding:7px 12px;margin:5px 3px}button:hover,button.on{border-color:#ffcb83;color:#ffcb83}#list button{display:block;text-align:left;width:100%;margin:12px 0;padding:12px}hr{border:none;border-top:1px solid #30484b;margin:22px 0}output{color:#ffcb83}code{font-size:12px}h3{font-weight:500;margin:5px 0}@media(max-width:830px){main{grid-template-columns:1fr 1fr;gap:12px}aside{grid-column:1/-1}video{height:auto;width:100%;max-height:55vh}code{display:block;font-size:10px}}
+</style><header><div><b>Root Stories</b>　/　版本对照</div><a href="../../Review.html">当前审片台 ↗</a></header>
+<main><section>原版　<code id="base"></code><video muted playsinline preload="auto"></video></section><section>候选　<code id="candidate"></code><video muted playsinline preload="auto"></video></section>
+<aside><h3>同帧对照　<output id="clock"></output></h3><input id="seek" aria-label="定位帧" type="range" min="0" max="2249"><div><button id="prev">−1 帧</button><button id="next">+1 帧</button><button id="play">同步播放</button></div><hr><h3>修改清单</h3><div id="list"></div><hr><small>点击修改项查看相应画面。播放默认静音，可单独试听一侧。</small><div><button id="mute" class="on">静音</button><button id="a">原声</button><button id="b">新版</button></div><p id="state"></p></aside></main>
+<script>
+const d=__DATA__,$=id=>document.getElementById(id),vs=[...document.querySelectorAll('video')], [a,b]=vs;
+let f=0,playing=false;for(const k of ['base','candidate'])$(k).textContent=d[k];
+function show(n){f=Math.min(2249,Math.max(0,n));$('seek').value=f;$('clock').textContent='#'+f+' · '+(f/30).toFixed(2)+' s'}
+function pause(){playing=false;vs.forEach(v=>v.pause());$('play').textContent='同步播放'}
+function seek(n){pause();show(n);vs.forEach(v=>v.currentTime=(f+.1)/30)}
+function tick(){if(!playing)return;show(Math.floor(a.currentTime*30));if(a.ended||b.ended)return pause();if(Math.abs(a.currentTime-b.currentTime)>.065)b.currentTime=a.currentTime;requestAnimationFrame(tick)}
+$('play').onclick=async()=>{if(playing)return seek(f);if(f===2249)seek(0);try{await Promise.all(vs.map(v=>v.play()));playing=true;$('play').textContent='暂停';tick()}catch{pause()}};
+$('prev').onclick=()=>seek(f-1);$('next').onclick=()=>seek(f+1);$('seek').oninput=()=>seek(+$('seek').value);
+for(const k of ['mute','a','b'])$(k).onclick=()=>{a.muted=k!=='a';b.muted=k!=='b';for(const x of ['mute','a','b'])$(x).classList.toggle('on',k===x)};
+const edits=Object.values(d.changes).sort((x,y)=>x.frame-y.frame);
+for(const item of edits){const btn=document.createElement('button');btn.textContent='#'+item.frame+' · '+item.kind+'　'+item.before+' → '+item.after;btn.onclick=()=>seek(item.frame);$('list').append(btn)}
+vs.forEach((v,i)=>{v.onloadedmetadata=()=>{if(vs.every(x=>x.readyState))seek(edits[0].frame)};v.onerror=()=>{$('state').textContent='无法加载媒体，请检查本地版本文件。'};v.src=i?d.right:d.left})
+</script></html>

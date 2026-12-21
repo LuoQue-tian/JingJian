@@ -1,0 +1,20 @@
+{
+  "sha256": "09e75e02567e1690a1095bc8b6d4aee362b0f71d28b1a1e71eb157d8725fe6ba",
+  "fps": 30,
+  "notes": [
+    {
+      "frame": 1036,
+      "line": 13,
+      "shotStart": 1020,
+      "kind": "画面与构图",
+      "text": "饱和度=1.12"
+    },
+    {
+      "frame": 1350,
+      "line": 17,
+      "shotStart": 1330,
+      "kind": "字幕与措辞",
+      "text": "中文=inspect 指仔细检查。"
+    }
+  ]
+}
