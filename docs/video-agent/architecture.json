@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "镜间 · 从创作需求到 A/B 交付",
+    "output": ".archify/architecture-studio-20261222-000119/jingjian.html",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://jingjian.invalid/local/P3.git",
+      "revision": "b70e420ef005e3c6e9e19a677a4946a47fdca5fc",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "desk",
+      "type": "frontend",
+      "label": "创作工作台",
+      "sublabel": "对话 · 脚本 · 审片",
+      "explanation": "桌面端按输入内容选择流程。后台只有一个执行线程，主窗口轮询实际制作消息。用户可确认脚本、审片和返工。",
+      "sources": [
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 28,
+          "end_line": 74
+        },
+        {
+          "path": "pipeline/workbench.py",
+          "line": 468,
+          "end_line": 531
+        },
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 503,
+          "end_line": 536
+        }
+      ]
+    },
+    {
+      "id": "planner",
+      "type": "backend",
+      "label": "本机编导",
+      "sublabel": "需求分流与脚本校验",
+      "explanation": "自由灵感、预设英语短课和人物混剪分别使用不同提示词及本地限制。输入由工作台分流。",
+      "sources": [
+        {
+          "path": "pipeline/idea.py",
+          "line": 110,
+          "end_line": 170
+        },
+        {
+          "path": "pipeline/storyboard.py",
+          "line": 66,
+          "end_line": 78
+        },
+        {
+          "path": "pipeline/montage.py",
+          "line": 25,
+          "end_line": 41
+        }
+      ]
+    },
+    {
+      "id": "wiki",
+      "type": "cloud",
+      "label": "中文维基百科",
+      "sublabel": "可选公开摘要",
+      "explanation": "仅确认检索词后查询。摘要可作为起稿上下文。",
+      "sources": [
+        {
+          "path": "pipeline/idea.py",
+          "line": 52,
+          "end_line": 68
+        },
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 44,
+          "end_line": 74
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "type": "cloud",
+      "label": "DeepSeek Flash",
+      "sublabel": "文本与抽样指标",
+      "explanation": "用户确认后按指定结构返回脚本或运镜建议。只传文本及数字，不上传原片。此次检查了路由和确认流程，未实际付费调用 Flash。",
+      "sources": [
+        {
+          "path": "pipeline/deepseek_text.py",
+          "line": 7,
+          "end_line": 8
+        },
+        {
+          "path": "pipeline/deepseek_text.py",
+          "line": 71,
+          "end_line": 99
+        },
+        {
+          "path": "pipeline/review_ops.py",
+          "line": 75,
+          "end_line": 99
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "type": "backend",
+      "label": "本机制作",
+      "sublabel": "动效与配音 · 英语分轨",
+      "explanation": "动效短片使用本地语音、程序渲染和 FFmpeg。铁路镜头走 GPU，其他镜头采用预设画面。英语短课有独立制作路径。",
+      "sources": [
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 192,
+          "end_line": 199
+        },
+        {
+          "path": "pipeline/idea_producer.py",
+          "line": 91,
+          "end_line": 145
+        },
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 19,
+          "end_line": 41
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "type": "backend",
+      "label": "本地选段",
+      "sublabel": "字幕匹配 · 切点检查",
+      "explanation": "带字幕长片可直接检索。人物混剪也可沿用脚本提供的找镜词。先由用户逐段确认，再按保留项粗剪。",
+      "sources": [
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 43,
+          "end_line": 85
+        },
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 312,
+          "end_line": 372
+        },
+        {
+          "path": "pipeline/montage.py",
+          "line": 53,
+          "end_line": 90
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "type": "backend",
+      "label": "版本与时间线",
+      "sublabel": "A 版 · 点与区间批注",
+      "explanation": "对 A 版记录意见。提交时校验基线和重叠，审批后另存 B 版。A/B 可以同帧切换。",
+      "sources": [
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 182,
+          "end_line": 211
+        },
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 243,
+          "end_line": 290
+        },
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 383,
+          "end_line": 442
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "type": "backend",
+      "label": "返工规划",
+      "sublabel": "构图保护与缓推收尾",
+      "explanation": "Flash 建议固定近景、缓推或缓拉，本地核对安全余量和时间区间。符合条件的同镜缓推在区间内回落。",
+      "sources": [
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 102,
+          "end_line": 177
+        },
+        {
+          "path": "pipeline/review_ops.py",
+          "line": 101,
+          "end_line": 162
+        },
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 520,
+          "end_line": 535
+        }
+      ]
+    },
+    {
+      "id": "render",
+      "type": "backend",
+      "label": "本地合成与质检",
+      "sublabel": "FFmpeg · 缓存复用",
+      "explanation": "A 版和确认后的 B 版都经过渲染器。优先复用缓存及能从关键帧开始复制的片段，其他切点有重编码差异。",
+      "sources": [
+        {
+          "path": "pipeline/review_render.py",
+          "line": 59,
+          "end_line": 125
+        },
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 267,
+          "end_line": 285
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "type": "database",
+      "label": "本机项目文件",
+      "sublabel": "工程 · 缓存 · MP4",
+      "explanation": "每个会话独立保存工程和版本记录。用户选择版本后，核验哈希和解码结果，再导出到新文件。",
+      "sources": [
+        {
+          "path": "pipeline/review_render.py",
+          "line": 88,
+          "end_line": 135
+        },
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 182,
+          "end_line": 192
+        },
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 218,
+          "end_line": 225
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "type": "external",
+      "label": "达芬奇高级入口",
+      "sublabel": "交接包 · MCP 检查",
+      "explanation": "B 版可生成独立 Lua 任务。MCP 面板另行检查和定位，生成任务包不代表已在 Resolve 中执行。",
+      "sources": [
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 543,
+          "end_line": 583
+        },
+        {
+          "path": "pipeline/native_review.py",
+          "line": 30,
+          "end_line": 83
+        },
+        {
+          "path": "pipeline/resolve_mcp.py",
+          "line": 5,
+          "end_line": 16
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "type": "frontend",
+      "label": "环境与依赖",
+      "sublabel": "后台探测 · 安装指引",
+      "explanation": "设置窗口异步检测本机版本、文件和图形上下文。Blender、Three.js 目前只提供检测与安装入口，尚未参与镜头生产。",
+      "sources": [
+        {
+          "path": "pipeline/dialogue_app.py",
+          "line": 543,
+          "end_line": 564
+        },
+        {
+          "path": "pipeline/runtime_check.py",
+          "line": 85,
+          "end_line": 111
+        },
+        {
+          "path": "pipeline/runtime_check.py",
+          "line": 114,
+          "end_line": 152
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "external",
+      "label": "独立运行环境",
+      "sublabel": "工具库与项目数据分离",
+      "explanation": "本地路径由环境变量或忽略提交的配置指定。模型库在开发工具目录。用户会话、样例和素材使用各自的数据目录。",
+      "sources": [
+        {
+          "path": "pipeline/paths.py",
+          "line": 6,
+          "end_line": 26
+        },
+        {
+          "path": "pipeline/runtime_check.py",
+          "line": 41,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "type": "backend",
+      "label": "本机声音",
+      "sublabel": "MeloTTS · 乐谱与混音",
+      "explanation": "对白按镜测长并调整配乐电平，按内容缓存配音。ASR 目前仅检测运行库与模型文件，成片尚无自动逐句核对。",
+      "sources": [
+        {
+          "path": "pipeline/idea_sound.py",
+          "line": 16,
+          "end_line": 45
+        },
+        {
+          "path": "pipeline/idea_producer.py",
+          "line": 45,
+          "end_line": 88
+        },
+        {
+          "path": "pipeline/film_audio.py",
+          "line": 38,
+          "end_line": 60
+        }
+      ]
+    },
+    {
+      "id": "graphics",
+      "type": "backend",
+      "label": "镜头绘制",
+      "sublabel": "GLSL · Pillow",
+      "explanation": "铁路场景在 GPU 上逐帧绘制，其他场景交给预设绘图程序。输出交给 FFmpeg 编码，通过内容哈希复用。",
+      "sources": [
+        {
+          "path": "pipeline/rail.py",
+          "line": 20,
+          "end_line": 47
+        },
+        {
+          "path": "pipeline/idea_art.py",
+          "line": 36,
+          "end_line": 63
+        },
+        {
+          "path": "pipeline/idea_producer.py",
+          "line": 91,
+          "end_line": 142
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "type": "backend",
+      "label": "英语短课",
+      "sublabel": "素材锁定 · 分层交付",
+      "explanation": "短课通过独立制作计划执行语音、角色、画面和字幕任务。成片或分轨工程再交给同一个审片会话。",
+      "sources": [
+        {
+          "path": "pipeline/agent_production.py",
+          "line": 81,
+          "end_line": 136
+        },
+        {
+          "path": "pipeline/layer_builder.py",
+          "line": 48,
+          "end_line": 76
+        },
+        {
+          "path": "pipeline/studio_session.py",
+          "line": 18,
+          "end_line": 42
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "draft",
+      "from": "desk",
+      "to": "planner",
+      "label": "确认起稿",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lookup",
+      "from": "planner",
+      "to": "wiki",
+      "label": "可选检索",
+      "variant": "default"
+    },
+    {
+      "id": "prompt",
+      "from": "planner",
+      "to": "model",
+      "label": "脚本请求",
+      "variant": "default"
+    },
+    {
+      "id": "approve",
+      "from": "desk",
+      "to": "make",
+      "label": "确认脚本",
+      "variant": "emphasis"
+    },
+    {
+      "id": "match",
+      "from": "desk",
+      "to": "select",
+      "label": "素材与检索词",
+      "variant": "default"
+    },
+    {
+      "id": "cut",
+      "from": "select",
+      "to": "session",
+      "label": "保留段粗剪",
+      "variant": "default"
+    },
+    {
+      "id": "mix",
+      "from": "make",
+      "to": "session",
+      "label": "源片与分镜",
+      "variant": "emphasis"
+    },
+    {
+      "id": "review",
+      "from": "desk",
+      "to": "session",
+      "label": "批注与审批",
+      "variant": "default"
+    },
+    {
+      "id": "notes",
+      "from": "session",
+      "to": "motion",
+      "label": "批量规划",
+      "variant": "default"
+    },
+    {
+      "id": "feedback",
+      "from": "motion",
+      "to": "model",
+      "label": "确认后提案",
+      "variant": "default"
+    },
+    {
+      "id": "produce",
+      "from": "session",
+      "to": "render",
+      "label": "A 或获批的 B",
+      "variant": "emphasis"
+    },
+    {
+      "id": "commit",
+      "from": "render",
+      "to": "media",
+      "label": "写片与导出",
+      "variant": "emphasis"
+    },
+    {
+      "id": "persist",
+      "from": "session",
+      "to": "media",
+      "label": "保存工程",
+      "variant": "default"
+    },
+    {
+      "id": "handoff",
+      "from": "session",
+      "to": "resolve",
+      "label": "可选 B 版交接",
+      "variant": "default"
+    },
+    {
+      "id": "to_settings",
+      "from": "desk",
+      "to": "settings",
+      "label": "设置与工具",
+      "variant": "default"
+    },
+    {
+      "id": "to_tools",
+      "from": "settings",
+      "to": "tools",
+      "label": "只读探测",
+      "variant": "default"
+    },
+    {
+      "id": "to_sound",
+      "from": "make",
+      "to": "sound",
+      "label": "分镜台词",
+      "variant": "default"
+    },
+    {
+      "id": "to_graphics",
+      "from": "make",
+      "to": "graphics",
+      "label": "场景与时长",
+      "variant": "default"
+    },
+    {
+      "id": "to_lesson",
+      "from": "make",
+      "to": "lesson",
+      "label": "短课计划",
+      "variant": "default"
+    }
+  ]
+}
