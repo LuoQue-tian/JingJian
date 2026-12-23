@@ -36,7 +36,7 @@ with TemporaryDirectory() as temp:
     (app/'tools').mkdir()
     for b in binaries:shutil.copy2(b,app/'tools')
     for folder in ('demo','licenses','screens','resolve'):shutil.copytree(root/'rc'/folder,app/folder)
-    for doc in ('README.md','THIRD_PARTY.md','RELEASE_CHECKLIST.md'):
+    for doc in ('README.md','THIRD_PARTY.md','LICENSE'):
         (app/doc).write_text((root/doc).read_text('utf8').replace('rc/screens/','screens/').replace('rc/licenses/','licenses/').replace('rc/resolve/','resolve/'),encoding='utf8')
     shutil.copytree(app,dest)
 print(dest/'JingJian.exe')

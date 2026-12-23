@@ -7,7 +7,7 @@
     "locale": "zh-CN",
     "quality_profile": "showcase",
     "repository": {
-      "url": "https://jingjian.invalid/local/P3.git",
+      "url": "https://github.com/LuoQue-tian/JingJian.git",
       "revision": "b70e420ef005e3c6e9e19a677a4946a47fdca5fc",
       "link_mode": "local-only"
     }
@@ -88,7 +88,7 @@
       "type": "cloud",
       "label": "DeepSeek Flash",
       "sublabel": "文本与抽样指标",
-      "explanation": "用户确认后按指定结构返回脚本或运镜建议。只传文本及数字，不上传原片。此次检查了路由和确认流程，未实际付费调用 Flash。",
+      "explanation": "用户确认后按指定结构返回脚本或运镜建议。只传文本及数字，不上传原片。",
       "sources": [
         {
           "path": "pipeline/deepseek_text.py",

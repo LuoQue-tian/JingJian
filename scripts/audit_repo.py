@@ -20,7 +20,7 @@ def audit():
             file = Path(name)
             mode,sha,stage = meta.split()
             if (mode not in (b'100644', b'100755') or stage!=b'0'
-                or file.suffix not in ALLOWED and name not in ('.gitignore','.gitattributes','LICENSE','vendor/resolve_mcp/LICENSE')
+                or file.suffix not in ALLOWED and name not in ('.gitignore','.gitattributes','LICENSE','vendor/resolve_mcp/LICENSE','docs/video-agent/target.svg')
                 or name.endswith('.local.json') or file.parts[0] in ('bench','production','release','.archify')):
                 bad.append(name)
                 continue

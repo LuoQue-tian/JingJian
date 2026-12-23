@@ -1,8 +1,25 @@
 # 镜间 · JingJian
 
-Windows 视频创作与审片工作台。可以从一句想法起草脚本，或者用字幕关键词从长片中选段。确认粗剪后，在播放器里积累多条意见，再批量生成 B 版，逐帧对照并导出。
+镜间是一款 Windows 视频创作与审片工作台。你可以从一句灵感开始，也可以导入长片和字幕。先确认脚本或保留片段，再在样片上按时间点写下意见，一次提交，比较 A/B 两版。
 
-**项目已停止主动维护，保留源码供二次开发。** 这是 Python 源码仓库，未提供打包的 Windows 安装程序。首次运行建议从离线示例开始。
+## 目标架构
+
+![镜间目标架构。对话工作台将灵感交给编导 Agent，将素材交给选段模块。确认后统一调度画面与声音，合成样片。审片意见回到调度层，只重做受影响的镜头。](docs/video-agent/target.svg)
+
+**两条创作路径共用一条时间线。** 从零创作时，编导参考审美 Skill 规划分镜。剪已有素材时，用户决定保留哪些原片区间。确认后的修改回到制作调度，复用未改动的片段，最终导出 MP4 或交给达芬奇精剪。
+
+图中展示的是设计目标。当前版本已接入字幕关键词选段、程序化画面、配音、局部返工与导出。Blender 和 Three.js 目前提供环境检查与安装入口，尚未接入通用镜头制作。
+
+[查看大图](docs/video-agent/target.svg) · [可编辑图源](docs/video-agent/target.json) · [现有代码架构](docs/video-agent/architecture.json) · [模块索引](docs/video-agent/modules.md)
+
+## 审美与编导 Skill
+
+| 创作问题 | 对应资料 |
+| --- | --- |
+| 人物混剪怎样用动作回答开头的悬念？ | [人物混剪 Skill](skills/character-montage/SKILL.md) · [叙事结构](skills/character-montage/references/outline.json) |
+| 字幕停留多久，镜头何时切换？ | [动效编导 Skill](skills/motion-direction/SKILL.md) · [风格与节拍](skills/motion-direction/references/guide.md) |
+| 武侠场面如何交代空间、冲突和情绪？ | [三部作品的镜头分析](docs/video-agent/references/wuxia/README.md) · [参考与反例](docs/video-agent/references/wuxia/cards.json) |
+| 如何在达芬奇中对照两个版本？ | [达芬奇审片 Skill](rc/resolve/审片技能.md) |
 
 ## 下载与启动
 
@@ -56,7 +73,9 @@ py -3.11 -m venv .venv
 | 达芬奇交接 | DaVinci Resolve、脚本支持和相应桥接配置 | 任务包、工程核对及定位。没有通用实时编辑接口 |
 | 扩展实验 | Three.js、Blender、Paraformer 按需安装 | 仅有检查或安装入口，尚未接入通用三维成片或成片听写流程 |
 
-路径与模型文件名见[运行环境](docs/video-agent/HANDOFF.md#工具和数据)。默认数据写入 `%LOCALAPPDATA%\JingJian`。没有 D 盘时可在启动前运行以下命令设置本机工具目录。
+默认数据目录为 %LOCALAPPDATA%\JingJian。工具目录默认在 D:\DevelopmentTools\JingJian，可用 JINGJIAN_TOOLS 覆盖。路径配置见 [paths.py](pipeline/paths.py)。将中文语音模型 vits-melo-tts-zh_en 放在工具目录的 Python311 子目录下，英文语音模型放在 Kokoro 子目录下。具体文件见[依赖检查](pipeline/runtime_check.py)。
+
+没有 D 盘时，在启动前运行以下命令。
 
 ```powershell
 $env:JINGJIAN_TOOLS = "$env:LOCALAPPDATA\JingJianTools"
@@ -72,9 +91,7 @@ $env:JINGJIAN_TOOLS = "$env:LOCALAPPDATA\JingJianTools"
 | 选段、时间线、版本与导出 | [cut_media](pipeline/cut_media.py) · [studio_session](pipeline/studio_session.py) · [review_render](pipeline/review_render.py) |
 | 达芬奇与 MCP | [native_review](pipeline/native_review.py) · [resolve_mcp](pipeline/resolve_mcp.py) |
 
-[核心模块索引](docs/video-agent/modules.md) · [架构图源文件](docs/video-agent/architecture.json) · [历史计划](docs/video-agent/plan-v4.md) · [开发记录](docs/video-agent/progress.md) · [离线测试代码](scripts/smoke_offline.py)
-
-历史记录中的 115 项回归包含依赖旧工程的集成测试。仓库不含私人会话、原片、样片、演示分轨、模型权重、密钥、第三方软件安装包或历史工作区备份。新开发者先运行上面的离线验证。提交前可用 `python -B scripts/audit_repo.py` 检查 Git 索引，并人工检查暂存差异。
+[离线示例源码](scripts/smoke_offline.py)可作为二次开发的起点。运行时会自动生成测试素材。请自行准备其他素材、模型和 API Key。
 
 ## 许可
 

@@ -23,7 +23,7 @@ for folder in ['demo','screens','licenses']:
     for src in (root/'rc'/folder).iterdir():
         if src.is_file():add(src.relative_to(root))
     if folder!='demo':shutil.copytree(root/'rc'/folder,win/folder)
-for doc in ('README.md','THIRD_PARTY.md','RELEASE_CHECKLIST.md'):
+for doc in ('README.md','THIRD_PARTY.md','LICENSE'):
     add(doc)
     (win/doc).write_text((root/doc).read_text('utf8').replace('rc/screens/','screens/').replace('rc/licenses/','licenses/'),encoding='utf8')
 (source/'.gitignore').write_text('__pycache__/\n*.pyc\n*.jjcut\nrc/tools/\nrelease/\nReview-*/\n',encoding='utf8')

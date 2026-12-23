@@ -7,9 +7,10 @@ from pipeline import dialogue_app as ui, studio_session as studio, voiceflow as 
 def exercise(app,args):
     from pipeline import idea, montage, deepseek_text as model
     from contextlib import ExitStack
+    from pathlib import Path
     archive=studio.ROOT/'test-story-pro.json'
     if not archive.exists() and '--paid-story-script' not in args:
-        archive=studio.ROOT.parents[1]/'docs/video-agent/v09/first-draft.json'
+        archive=Path(__file__).resolve().parent/'tests/fixtures/first-draft.json'
     resume=len(args)==2 and args[0]=='--paid-resume-story'
     live=resume or args in (['--paid-story-script'],['--paid-story-review'])
     with ExitStack() as stack:

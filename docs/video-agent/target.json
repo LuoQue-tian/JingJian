@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "镜间 · 目标架构",
+    "output": ".archify/architecture-target-20261223-190800/target.html",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "dialog",
+      "type": "frontend",
+      "label": "对话工作台",
+      "sublabel": "灵感 · 素材 · 修改意见"
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "编导 Agent",
+      "sublabel": "调研 · 脚本 · 分镜"
+    },
+    {
+      "id": "flash",
+      "type": "cloud",
+      "label": "DeepSeek Flash",
+      "sublabel": "文本编导 · 反馈理解"
+    },
+    {
+      "id": "style",
+      "type": "database",
+      "label": "审美 Skill",
+      "sublabel": "构图 · 动作 · 叙事节奏"
+    },
+    {
+      "id": "timeline",
+      "type": "backend",
+      "label": "制作调度",
+      "sublabel": "时间线 · 局部返工"
+    },
+    {
+      "id": "shots",
+      "type": "external",
+      "label": "画面与特效",
+      "sublabel": "Blender · Three.js / GLSL"
+    },
+    {
+      "id": "sound",
+      "type": "external",
+      "label": "声音制作",
+      "sublabel": "配音 · 配乐 · 混音"
+    },
+    {
+      "id": "cut",
+      "type": "backend",
+      "label": "素材选段",
+      "sublabel": "字幕 · 镜头 · 原片入出点"
+    },
+    {
+      "id": "versions",
+      "type": "database",
+      "label": "版本与缓存",
+      "sublabel": "源文件 · 片段 · 修改记录"
+    },
+    {
+      "id": "media",
+      "type": "backend",
+      "label": "合成与质检",
+      "sublabel": "FFmpeg · FFprobe"
+    },
+    {
+      "id": "view",
+      "type": "frontend",
+      "label": "A/B 审片",
+      "sublabel": "同帧对比 · 批量批注"
+    },
+    {
+      "id": "delivery",
+      "type": "external",
+      "label": "交付与精剪",
+      "sublabel": "MP4 · Resolve / Fusion"
+    }
+  ],
+  "connections": [
+    {
+      "id": "dialog-agent",
+      "from": "dialog",
+      "to": "agent",
+      "label": "创作需求",
+      "variant": "emphasis"
+    },
+    {
+      "id": "agent-flash",
+      "from": "agent",
+      "to": "flash",
+      "label": "授权后调用",
+      "variant": "default"
+    },
+    {
+      "id": "style-agent",
+      "from": "style",
+      "to": "agent",
+      "label": "风格参考",
+      "variant": "default"
+    },
+    {
+      "id": "agent-timeline",
+      "from": "agent",
+      "to": "timeline",
+      "label": "确认方案",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cut-timeline",
+      "from": "cut",
+      "to": "timeline",
+      "label": "保留片段",
+      "variant": "default"
+    },
+    {
+      "id": "timeline-shots",
+      "from": "timeline",
+      "to": "shots",
+      "label": "镜头任务",
+      "variant": "default"
+    },
+    {
+      "id": "timeline-sound",
+      "from": "timeline",
+      "to": "sound",
+      "label": "声音任务",
+      "variant": "default"
+    },
+    {
+      "id": "timeline-versions",
+      "from": "timeline",
+      "to": "versions",
+      "label": "读写版本",
+      "variant": "default"
+    },
+    {
+      "id": "timeline-media",
+      "from": "timeline",
+      "to": "media",
+      "label": "编排轨道",
+      "variant": "emphasis"
+    },
+    {
+      "id": "shots-media",
+      "from": "shots",
+      "to": "media",
+      "label": "画面",
+      "variant": "default"
+    },
+    {
+      "id": "sound-media",
+      "from": "sound",
+      "to": "media",
+      "label": "音轨",
+      "variant": "default"
+    },
+    {
+      "id": "media-view",
+      "from": "media",
+      "to": "view",
+      "label": "样片",
+      "variant": "emphasis"
+    },
+    {
+      "id": "view-timeline",
+      "from": "view",
+      "to": "timeline",
+      "label": "批准局部返工",
+      "variant": "default"
+    },
+    {
+      "id": "view-delivery",
+      "from": "view",
+      "to": "delivery",
+      "label": "选定版本",
+      "variant": "emphasis"
+    },
+    {
+      "id": "source",
+      "from": "dialog",
+      "to": "cut",
+      "label": "授权素材",
+      "variant": "default"
+    }
+  ]
+}

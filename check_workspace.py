@@ -88,7 +88,7 @@ def exercise():
     assert app.ask_btn.winfo_ismapped()
     app.new_btn.invoke()
     tick()
-    draft=studio.wf.read(Path('docs/video-agent/v09/first-draft.json'))
+    draft=studio.wf.read(Path(__file__).resolve().parent/'tests/fixtures/first-draft.json')
     app.idea_editor(draft)
     tick()
     assert app.film_make.winfo_ismapped() and app.film_fields[-1][-1].winfo_ismapped()
