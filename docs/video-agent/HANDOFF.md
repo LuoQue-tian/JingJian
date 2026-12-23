@@ -1,10 +1,10 @@
 # 镜间 · 源码仓库交接
 
-本仓库从 296c405 对应的工作树提取程序、脚本、技能、许可证和必要的文字样例，建立独立历史。旧版 Git 对象和媒体已保存在仓库外的本地历史备份。当前代码基线 b70e420，交互图以此提交核对 45 处源码。图中的 .invalid 为离线验证快照标识，本仓库没有远端。
+本仓库从 296c405 对应的工作树提取程序、脚本、技能、许可证和必要的文字样例，建立独立历史。旧版 Git 对象和媒体已保存在仓库外的本地历史备份。当前代码基线 b70e420，交互图以此提交核对 45 处源码。图中的 .invalid 为离线验证快照标识，公开仓库为 [LuoQue-tian/JingJian](https://github.com/LuoQue-tian/JingJian)。
 
-## 本机目录
+## 归档前的开发机目录（仅作历史记录）
 
-日常开发使用 JingJian。相邻的 JingJian.local 保存四个工作台会话和本机资源，路径由已忽略的 runtime.local.json 指定。保留 bench/studio 与 rc/demo 的相对目录关系，长片工程按相对路径引用示例。模型仍从开发工具目录读取。
+下述私有路径和历史压缩包不随源码分发，不能作为复现前提。请先用根目录 README 的离线示例。原开发机使用 JingJian。相邻的 JingJian.local 保存四个工作台会话和本机资源，路径由已忽略的 runtime.local.json 指定。保留 bench/studio 与 rc/demo 的相对目录关系，长片工程按相对路径引用示例。模型仍从开发工具目录读取。
 
 旧工作树已归档到 JingJian.local/history。需要回看时按该目录 README.txt 的说明使用 restore.py，直接展开 ZIP 会缺少重复项。check_landing.py 和 measure_edit_tools.py 是历史跨版本对照脚本，复现时需要恢复对应旧版本及其测试数据。使用旧绝对路径的第三方工程也可能需要还原历史目录。
 
